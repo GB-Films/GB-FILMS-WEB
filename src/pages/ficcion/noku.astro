@@ -6,14 +6,14 @@ import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
 import poster from '~/assets/ficcion/noku.webp';
 import { ips } from '~/data/trabajos';
-import { familia, historia, preguntas, objetos, colecciones, proceso, gracias } from '~/data/noku';
+import { familia, historia, preguntas, objetos, colecciones, proceso, rodaje, equipo, gracias, premios, festival, entrega, cita } from '~/data/noku';
 
 const base = import.meta.env.BASE_URL;
 const dir = base + 'noku/';
 const film = ips.find(ip => ip.id === 'noku')!;
 const youtube = film.link!.url;
 const videoId = new URL(youtube).pathname.slice(1);
-const secciones = ['Tráiler', 'Historia', 'Personajes', 'Escenarios', 'Naturaleza', 'Objetos', 'Proceso', 'Créditos'];
+const secciones = ['Tráiler', 'Premios', 'Historia', 'Personajes', 'Escenarios', 'Naturaleza', 'Objetos', 'Proceso', 'Créditos'];
 const id = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
 ---
@@ -28,7 +28,7 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
         <Image src={poster} alt="Noku, una película de Guido Boetsch" width={810} loading="eager" fetchpriority="high" />
       </picture>
       <div class="intro">
-        <p class="eyebrow">Ciencia ficción · {film.anio} · {film.duracion}</p>
+        <p class="eyebrow">Animación y ciencia ficción · {film.anio} · {film.duracion}</p>
         <p>{film.sinopsis}</p>
         <div class="actions">
           <a class="primary" data-film href={youtube}>▶ &nbsp; Ver el corto</a>
@@ -44,6 +44,14 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
       <section id="trailer">
         <div class="heading"><h2>Tráiler</h2><span>00:57</span></div>
         <video playsinline controls preload="none" poster={dir + 'avance.webp'} aria-label="Tráiler de Noku" src={dir + 'trailer.mp4'}></video>
+      </section>
+      <section id="premios" aria-labelledby="festival">
+        <div>
+          <h2 class="eyebrow" id="festival">{festival}</h2>
+          {premios.map(premio => <h3>{premio}</h3>)}
+          <p>{entrega}</p>
+        </div>
+        <blockquote>«{cita}»<cite>{film.direccion} · Guion y dirección</cite></blockquote>
       </section>
       <section id="historia">
         <div class="split">
@@ -120,13 +128,20 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
           <div>{proceso.map(([titulo, texto]) => <article><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
         </div>
         <div class="grid dos"><img loading="lazy" src={dir + 'flora.webp'} alt="Aum entre arbustos y cristales en la superficie de Noku" /><img loading="lazy" src={dir + 'cristal.webp'} alt="Baro con el control del televisor de piedra" /></div>
-        <details><summary>Herramientas y producción</summary>
-          <p>El proyecto reunió 2.778 generaciones y 27,9 GB de material. Las tres herramientas más usadas fueron Seedance 2.5 (38,5 %), GPT Image 2.0 (32,9 %) y Seedream 5.0 Pro (19,8 %).</p>
-        </details>
+        {rodaje.map(([pregunta, respuesta]) => (
+          <details><summary>{pregunta}</summary><p>{respuesta}</p></details>
+        ))}
       </section>
       <section id="creditos">
         <h2>Créditos</h2>
-        <p>Guion y dirección · <strong>{film.direccion}</strong><br />Producción · <strong>Gran Berta Films</strong></p>
+        <dl>
+          {equipo.map(([rol, nombre, detalle]) => (
+            <div>
+              <dt>{rol}</dt>
+              <dd><strong>{nombre}</strong>{detalle && <p>{detalle}</p>}</dd>
+            </div>
+          ))}
+        </dl>
         <h3>Agradecimientos</h3><p>{gracias.join(' · ')}</p>
         <div class="actions"><a data-film class="primary" href={youtube}>▶ &nbsp; Ver el corto</a><a href={base + '#ficcion'}>Más ficción</a></div>
       </section>
@@ -207,6 +222,20 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
   .index a:hover,.back:hover,summary:hover {color:var(--oro)}
   .wrap {max-width:1240px}
   section {padding:clamp(42px,6vw,84px) 0;border-color:#352e25}
+  #premios {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8%}
+  #premios h2 {font-family:var(--font-body);line-height:1.6;letter-spacing:.16em}
+  #premios h3 {margin:6px 0;font-size:clamp(1.75rem,3.2vw,2.9rem)}
+  #premios p {margin-top:18px;max-width:46ch;font-size:.92rem}
+  blockquote {color:#f5e7d1;font-size:clamp(1.05rem,1.6vw,1.36rem);line-height:1.55}
+  cite {display:block;margin-top:16px;font-size:.84rem;font-style:normal;color:var(--oro)}
+  dl {margin-bottom:36px}
+  dl div {display:grid;grid-template-columns:30% 1fr;gap:14px;border-top:1px solid #352e25;padding:16px 0}
+  dt {color:var(--oro);font-size:.9rem}
+  dd p {font-size:.9rem;margin-top:4px}
+  @media(max-width:760px) {
+    #premios,dl div {grid-template-columns:1fr;gap:5px}
+    blockquote {margin-top:20px}
+  }
   #trailer {border:0;padding-top:42px}
   .heading,form,.pasos {display:flex;align-items:center;justify-content:space-between;gap:10px}
   h2 {font-size:clamp(2rem,4.2vw,3.7rem);line-height:1.12;margin:8px 0 24px}

@@ -8,7 +8,7 @@ export const familia = [
 
 export const historia = [
   'En el pueblo de Nokura, Aum llega a la cena con una nave que hizo a mano. Rala y Teno se ríen de las alas torcidas. Eowzee reparte el guiku y Baro trata de escuchar la tele.',
-  'El noticiero habla de Zaguna, un planeta que acaba de colapsar. ¿Qué habrá sido de sus habitantes? La pregunta se instala en la mesa. Más tarde, cuando los chicos ya están en sus cuartos, Baro escucha un ruido del otro lado de la puerta.',
+  'La transmisión anuncia el colapso de Zaguna, el planeta de los marcianos que Aum sueña con conocer. La noticia llega con retraso. Si alguien logró escapar, podría estar mucho más cerca de lo que los Narg imaginan.',
 ];
 
 export const preguntas = [
@@ -24,16 +24,38 @@ export const objetos = [
   ['La televisión', 'Para el noticiero se diseñaron la pantalla encendida y apagada, el control remoto, el estudio y sus dos conductores.'],
 ];
 
+export const premios = ['Gran Premio', 'Premio de Animación'];
+export const festival = 'WAIFF Buenos Aires';
+export const entrega = 'Bárbara Lucía Zaghi, montajista de Noku, recibió los dos premios en representación del equipo.';
+export const cita = 'Lo que más me alegra de haber ganado en Buenos Aires es que ahora más gente va a poder ver NOKU. Quisimos contar una historia que te hiciera mirar al otro de otra manera.';
+
 export const proceso = [
-  ['Del guion a la mesa', 'La cena reunió a cinco personajes en un mismo espacio. Antes de animarla se definieron los rasgos, las prendas y las proporciones de cada integrante de la familia en láminas de referencia.'],
-  ['Diseño con IA', 'Se trabajaron por separado la arquitectura de Nokura, la vegetación y los objetos. Las distintas versiones de una misma pieza sirvieron para mantener la continuidad entre planos. En el guiku, por ejemplo, hasta la cantidad de comida cambia a medida que avanza la cena.'],
-  ['Cámara y movimiento', 'En Blender se prepararon versiones simples de los personajes y la casa para ensayar posiciones y recorridos de cámara. Esas animaciones sirvieron de guía para los planos del living y del cuarto de Aum.'],
+  ['Una mesa en otro planeta', 'Un corto de la UNLaM le dejó a Guido Boetsch una idea para dirigir. ¿Cuánto podía importar lo que le pasara a una familia después de escucharla conversar durante una cena? La convocatoria a un festival le dio la oportunidad de probarlo en un planeta inventado desde cero.'],
+  ['De qué lado mirar', 'En las historias de invasiones solemos mirar al cielo desde la Tierra. En Noku, primero nos sentamos a comer con los Narg. Cuando algo se acerca a su casa, ya sabemos quién duerme en cada cuarto.'],
+  ['Cinco semanas de trabajo', 'Guido desarrolló la idea, escribió el guion y generó buena parte de los planos. Mientras los artistas de efectos visuales trabajaban en la composición, Bárbara Lucía Zaghi iba montando las escenas para encontrar el ritmo de la conversación.'],
 ];
 
+export const rodaje = [
+  ['¿Cómo hicieron para que todo siguiera en su lugar?', 'Cada cambio de cámara en la cena ponía en juego la continuidad. A veces desaparecía un vaso o la cuchara cambiaba de lado. El equipo ajustaba las indicaciones, generaba otra versión y la probaba en el montaje junto al plano anterior. Hasta la cantidad de guiku en cada plato tenía que coincidir.'],
+  ['¿Qué hicieron con inteligencia artificial?', 'El equipo usó IA para ordenar el guion y generar imágenes, video y sonido. Antes de trabajar en cada plano, definió el aspecto de los personajes, los ambientes y la utilería. Las láminas de esta página muestran las referencias que guiaron ese trabajo.'],
+  ['¿Cómo se hicieron los movimientos de cámara y los hologramas?', 'Para algunos planos, el equipo armó maquetas en Blender y ensayó el encuadre y el movimiento de cámara en 3D. Esas animaciones guiaron la generación del plano final. Mauro Palacios compuso los hologramas de las pantallas en After Effects. El equipo también trabajó a mano en los cielos, los retoques, el montaje y el sonido.'],
+  ['¿Qué herramientas usaron?', 'Usaron Seedance para video, ChatGPT y otros modelos para imágenes, ElevenLabs para audio y Photoshop para retoques. El proyecto reunió 2.778 generaciones y 27,9 GB de material. Las herramientas más usadas fueron Seedance 2.5 (38,5 %), GPT Image 2.0 (32,9 %) y Seedream 5.0 Pro (19,8 %).'],
+  ['¿Habrá una segunda parte?', 'Noku es una historia cerrada. El equipo quiere aplicar lo aprendido en otros proyectos, entre ellos Rendering y una película de brujas.'],
+];
+
+export const equipo = [
+  ['Guion y dirección', 'Guido Boetsch', 'Idea, desarrollo visual, generación de planos, primer corte y supervisión del montaje final.'],
+  ['Montaje final', 'Bárbara Lucía Zaghi', 'Edición de las escenas e integración de los ajustes de efectos visuales, sonido y color.'],
+  ['Supervisión de VFX', 'Mauro Palacios', 'Coordinación del material visual y las fichas de diseño. Composición de los hologramas.'],
+  ['VFX y desarrollo visual', 'Gastón del Torto y Manuel Messina', 'Referencias, retoques y maquetas en 3D. Manuel también diseñó los personajes humanos, sus naves y su utilería.'],
+  ['Sonido', 'Víctor Gruszczuk'],
+  ['Producción', 'Agustín Stegmann y Tomás Boetsch'],
+  ['Productora', 'Gran Berta Films'],
+  ['Postproducción', 'BANI VFX'],
+];
 export const gracias = [
-  'Agustín Stegmann', 'Tomás Boetsch', 'Mauro Palacios', 'Manuel Messina', 'Gastón Del Torto',
-  'Bárbra Zaghi', 'Ame Blanco', 'Tomás Scigliano', 'Anita Serrano', 'Santiago Rey',
-  'Víctor Gruszczuk', 'Lucas Salomón', 'Salvador Rondón', 'Diego Atlas',
+  'Ame Blanco', 'Tomás Scigliano', 'Anita Serrano', 'Santiago Rey',
+  'Lucas Salomón', 'Salvador Rondón', 'Diego Atlas',
 ];
 
 export const laminas: Record<number,string> = {
