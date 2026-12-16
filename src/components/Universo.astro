@@ -1,24 +1,26 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { hermanas } from '~/data/trabajos';
 ---
 
 <section id="universo">
   <div class="wrap">
-    <p class="kicker reveal">El universo</p>
-    <h2 class="sec-title reveal">GB Films no está <span class="y">sola</span></h2>
+    <p class="kicker reveal">{t('El universo')}</p>
+    <h2 class="sec-title reveal">{t('GB Films no está')} <span class="y">{t('sola')}</span></h2>
 
     <div class="hermanas reveal">
       {
         hermanas.map((h) => (
           <a class="hermana" href={h.url} target="_blank" rel="noopener noreferrer">
             <div class="hermana-logo">
-              <img src={`${import.meta.env.BASE_URL}${h.logo}`} alt={`Logo de ${h.nombre}`} loading="lazy" decoding="async" />
+              <img src={`${import.meta.env.BASE_URL}${h.logo}`} alt={h.nombre} loading="lazy" decoding="async" />
             </div>
             <div class="hermana-info">
-              <span class="rol">{h.rol}</span>
+              <span class="rol">{t(h.rol)}</span>
               <h3>{h.nombre}</h3>
-              <p>{h.texto}</p>
-              <span class="visitar">Conocé {h.nombre} ↗</span>
+              <p>{t(h.texto)}</p>
+              <span class="visitar">{t('Conocé')} {h.nombre} ↗</span>
             </div>
           </a>
         ))

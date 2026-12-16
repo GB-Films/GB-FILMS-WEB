@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import { marcas } from '~/data/trabajos';
 import { vistaPieza } from '~/data/vistasPiezas';
 
@@ -50,7 +52,7 @@ const filas = [
   {/* data-focus: el nav centra este bloque al clickear "Trabajos" */}
   <div data-focus>
     <div class="wrap">
-      <p class="franja-label" id="marcas-label">Marcas que confiaron en nosotros</p>
+      <p class="franja-label" id="marcas-label">{t('Marcas que confiaron en nosotros')}</p>
     </div>
 
     {filas.map((fila, indice) => <div class="marquee" data-marquee data-direccion={indice === 0 ? 'izquierda' : 'derecha'}>
@@ -81,7 +83,7 @@ const filas = [
                       {m.resueltas.length > 1 ? `▶ ${m.resueltas.length}` : '▶'}
                     </span>
                     <span class="visually-hidden">
-                      — ver {m.resueltas.length > 1 ? `${m.resueltas.length} trabajos` : 'el trabajo'}
+                      — {t('ver')} {m.resueltas.length > 1 ? `${m.resueltas.length} ${t('trabajos')}` : t('el trabajo')}
                     </span>
                   </button>
                 ) : (
@@ -110,7 +112,7 @@ const filas = [
       </ul>
     </div>)}
     <div class="wrap portfolio-link-wrap">
-      <a class="portfolio-link" href={`${import.meta.env.BASE_URL}portfolio/`}>Explorá el portfolio completo <span aria-hidden="true">↗</span></a>
+      <a class="portfolio-link" href={home + 'portfolio/'}>{t('Explorá el portfolio completo')} <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 
@@ -138,15 +140,15 @@ const filas = [
     <div class="controles" data-controles>
       <p class="etiqueta" data-etiqueta></p>
       <div class="pasador" data-pasador hidden>
-        <button type="button" data-prev aria-label="Trabajo anterior">
+        <button type="button" data-prev aria-label={t('Trabajo anterior')}>
           <span aria-hidden="true">‹</span>
         </button>
         <span class="contador" data-contador></span>
-        <button type="button" data-next aria-label="Trabajo siguiente">
+        <button type="button" data-next aria-label={t('Trabajo siguiente')}>
           <span aria-hidden="true">›</span>
         </button>
       </div>
-      <button type="button" class="cerrar" data-cerrar aria-label="Cerrar">
+      <button type="button" class="cerrar" data-cerrar aria-label={t('Cerrar')}>
         <span aria-hidden="true">✕</span>
       </button>
     </div>
@@ -598,6 +600,7 @@ const filas = [
   import { montarFranja } from '~/scripts/franja';
   import { montarReproductorPieza } from '~/scripts/reproductorPieza';
 
+  import { interfaz } from '~/data/interfaz';
   type Pieza = { poster: string; video?: string; vertical: boolean; horizontal: boolean; etiqueta: string };
 
   const marquees = [...document.querySelectorAll<HTMLElement>('[data-marquee]')];
@@ -792,7 +795,7 @@ const filas = [
           play.textContent = '▶';
           if (play instanceof HTMLButtonElement) {
             play.type = 'button';
-            play.setAttribute('aria-label', `Reproducir ${pieza.etiqueta}`);
+            play.setAttribute('aria-label', `${interfaz('Reproducir')} ${pieza.etiqueta}`);
           } else {
             play.setAttribute('aria-hidden', 'true');
           }
@@ -800,7 +803,7 @@ const filas = [
         } else {
           const note = document.createElement('span');
           note.className = 'preview-note';
-          note.textContent = 'Solo imagen';
+          note.textContent = interfaz('Solo imagen');
           visor.append(note);
         }
       });
@@ -933,7 +936,7 @@ const filas = [
         s.removeAttribute('hidden');
         s.removeAttribute('aria-hidden');
         s.removeAttribute('tabindex');
-        s.setAttribute('aria-label', `Ver trabajo ${i + 1} de ${piezas.length}`);
+        s.setAttribute('aria-label', `${interfaz('Ver trabajo')} ${i + 1} ${interfaz('de')} ${piezas.length}`);
         const rotulo = s.querySelector<HTMLElement>('.rotulo');
         if (rotulo) rotulo.textContent = nombre;
         // Arrancan donde va a quedar el centro, invisibles: así aparecen

@@ -1,29 +1,31 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { tienda } from '~/data/site';
 const base = import.meta.env.BASE_URL;
 ---
 
 <section id="tienda">
   <div class="wrap">
-    <p class="kicker reveal">Tienda GB Films</p>
-    <h2 class="sec-title reveal">{tienda.titulo} <span class="y">{tienda.tituloDestacado}</span></h2>
+    <p class="kicker reveal">{t('Tienda GB Films')}</p>
+    <h2 class="sec-title reveal">{t(tienda.titulo)} <span class="y">{t(tienda.tituloDestacado)}</span></h2>
 
     <div class="tienda-box reveal">
-      <p class="tienda-intro">{tienda.descripcion}</p>
-      <div class="stickers" role="list" aria-label="Stickers de GB Films">
+      <p class="tienda-intro">{t(tienda.descripcion)}</p>
+      <div class="stickers" role="list" aria-label={t('Stickers de GB Films')}>
         {tienda.stickers.map((sticker) => (
           <div class="sticker" role="listitem">
-            <img src={`${base}stickers/${sticker.archivo}`} alt={sticker.descripcion} loading="lazy" decoding="async" />
+            <img src={`${base}stickers/${sticker.archivo}`} alt={t(sticker.descripcion)} loading="lazy" decoding="async" />
           </div>
         ))}
       </div>
       <div class="tienda-accion">
         {tienda.comprarUrl ? (
-          <a class="comprar" href={tienda.comprarUrl} target="_blank" rel="noopener noreferrer">Comprar stickers ↗</a>
+          <a class="comprar" href={tienda.comprarUrl} target="_blank" rel="noopener noreferrer">{t('Comprar stickers')} ↗</a>
         ) : (
-          <button class="comprar" type="button" disabled>Comprar stickers ↗</button>
+          <button class="comprar" type="button" disabled>{t('Comprar stickers')} ↗</button>
         )}
-        {!tienda.comprarUrl && <span class="proximamente">Disponible pronto</span>}
+        {!tienda.comprarUrl && <span class="proximamente">{t('Disponible pronto')}</span>}
       </div>
     </div>
   </div>

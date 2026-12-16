@@ -1,0 +1,23 @@
+---
+import { idiomas } from '~/data/idiomas';
+import { ips, type Ip } from '~/data/trabajos';
+import Inicio from '../index.astro';
+import Portfolio from '../portfolio/index.astro';
+import Ficha from '../ficcion/[id].astro';
+import Noku from '../ficcion/noku.astro';
+import Error404 from '../404.astro';
+
+export function getStaticPaths() {
+  return idiomas.filter(i => i.id !== 'es').flatMap(({ id: idioma }) => [
+    ...[undefined, 'portfolio', '404'].map(pagina => ({ params: { idioma, pagina } })),
+    ...ips.map((ip, index) => ({
+      params: { idioma, pagina: 'ficcion/' + ip.id }, props: { ip, index },
+    })),
+  ]);
+}
+interface Props { ip?: Ip; index?: number }
+const { ip, index } = Astro.props;
+const { pagina } = Astro.params;
+---
+{!pagina ? <Inicio /> : pagina === 'portfolio' ? <Portfolio /> : ip?.id === 'noku' ? <Noku /> :
+  ip && index !== undefined ? <Ficha ip={ip} index={index} /> : <Error404 />}

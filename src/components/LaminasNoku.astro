@@ -1,13 +1,17 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { laminas } from '~/data/noku';
 interface Props { ids: number[] }
 const {ids} = Astro.props;
+const nombres = new Set(['Fyl','Nhor','Noku','Mazoku','Eowzee','Aum','Baro','Rala','Teno','Poku','Kimillas','Aira','Zomat']);
+const titulo = (n: number) => nombres.has(laminas[n]) ? laminas[n] : t(laminas[n]);
 const ruta = import.meta.env.BASE_URL + 'noku/arte/';
 ---
 <div class="laminas">
-  {ids.map(n => <a href={ruta + n + '.webp'} data-lamina={laminas[n]} aria-label={'Ampliar ' + laminas[n]}>
+  {ids.map(n => <a href={ruta + n + '.webp'} data-lamina={titulo(n)} aria-label={t('Ampliar') + ' ' + titulo(n)}>
     <img src={ruta + n + '-mini.webp'} alt="" loading="lazy" />
-    <span>{laminas[n]} <b aria-hidden="true">↗</b></span>
+    <span>{titulo(n)} <b aria-hidden="true">↗</b></span>
   </a>)}
 </div>
 <style>

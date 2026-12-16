@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600">
+  <defs>
+    <linearGradient id="red" x2="0.25" y2="1">
+      <stop stop-color="#370f18"/><stop offset=".48" stop-color="#fa3c24"/><stop offset="1" stop-color="#600415"/>
+    </linearGradient>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#160e14" opacity=".32"/>
+    </pattern>
+    <path id="zero" fill-rule="evenodd" d="M0 110Q0 0 110 0T220 110V314Q220 424 110 424T0 314ZM88 94V330Q88 353 110 353T132 330V94Q132 71 110 71T88 94Z"/>
+    <g id="number">
+      <path d="M0 6H226V75L114 418H18L135 86H0Z"/>
+      <use href="#zero" x="225"/><use href="#zero" x="461"/>
+    </g>
+  </defs>
+  <path fill="url(#red)" d="M0 0H900V1600H0Z"/>
+  <path fill="#100f17" d="M0 0H900V70L0 669ZM900 816V1600H0V1415Z"/>
+  <path fill="#ff8543" opacity=".6" d="M0 722L900 102V128L0 730ZM0 1380L900 780V794Z"/>
+  <g fill="none" stroke="#ffc280" opacity=".42" transform="translate(457 755)">
+    <circle r="370" stroke-width="3"/><circle r="386" stroke-dasharray="2 12" stroke-width="8"/>
+    <circle r="531"/><circle r="545" stroke-dasharray="1 14" stroke-width="25"/>
+    <path d="M0-690V690M-600 0H600"/>
+  </g>
+  <path fill="url(#dots)" d="M0 0H900V1600H0Z"/>
+  <g transform="rotate(-10 450 756) translate(112 540) skewX(-8)">
+    <use href="#number" x="26" y="23" fill="#170f15"/>
+    <use href="#number" x="38" fill="#fff1cd"/>
+    <text x="50" y="-36" font-family="Arial, sans-serif" font-weight="900" font-size="67" textLength="654" lengthAdjust="spacingAndGlyphs" fill="white">SUPER AGENTE</text>
+  </g>
+</svg>

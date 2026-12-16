@@ -46,7 +46,8 @@ export function montarFranja(
     anchoCopia = pista.scrollWidth / 2;
   };
   medirCopia();
-  window.addEventListener('resize', medirCopia, { passive: true });
+  // Al volver de una selección filtrada la pista vuelve a tener ancho.
+  new ResizeObserver(medirCopia).observe(pista);
 
   const aplicar = () => {
     if (anchoCopia <= 0) return;

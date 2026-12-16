@@ -1,25 +1,35 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import { Image } from 'astro:assets';
 import { ips } from '~/data/trabajos';
 
 // Dos copias permiten que la franja avance sin un corte visible.
 const copias = [false, true];
-const base = import.meta.env.BASE_URL;
+const filtros = [
+  ['todas', t('Todas')], ['short-films', t('Short Films')],
+  ['series', t('Series')], ['anito', 'Anito dirige'],
+];
 ---
 
 <section id="ficcion">
   <div data-focus>
     <div class="wrap">
-      <h2 class="sec-title reveal">Nuestras <span class="y">historias.</span></h2>
+      <h2 class="sec-title reveal">{t('Nuestras')} <span class="y">{t('historias.')}</span></h2>
+      <div class="filtros" role="group" aria-label={t('Filtrar historias')} hidden>
+        {filtros.map(([id, label]) => <button type="button" value={id} aria-pressed={id === 'todas' ? 'true' : 'false'}>{label}</button>)}
+      </div>
     </div>
 
     <div class="marquee carrusel reveal" data-franja-ficcion>
-      <ul class="pista" aria-label="Proyectos de ficción">
+      <ul class="pista" aria-label={t('Proyectos de ficción')}>
         {
           copias.map((clon) =>
             ips.map((ip) => (
-              <li class="ip-item" aria-hidden={clon ? 'true' : undefined}>
-                <a class="ip" href={`${base}ficcion/${ip.id}/`} tabindex={clon ? -1 : undefined}>
+              <li class="ip-item"
+                data-grupos={ip.tipo === 'Serie' ? 'series' : ip.direccion === 'Anita Serrano' ? 'short-films anito' : 'short-films'}
+                aria-hidden={clon ? 'true' : undefined}>
+                <a class="ip" href={`${home}ficcion/${ip.id}/`} tabindex={clon ? -1 : undefined}>
                   {ip.poster && (
                     <Image
                       class:list={['poster', { 'poster-contain': ip.posterContain }]}
@@ -31,9 +41,10 @@ const base = import.meta.env.BASE_URL;
                       loading="lazy"
                     />
                   )}
-                  <span class="ip-titulo">{ip.titulo}</span>
-                  <span class="tipo">{ip.tipo}</span>
-                  <span class="visually-hidden">Ver ficha del proyecto</span>
+                  {ip.estado && <span class="estado">{t(ip.estado)}</span>}
+                  <span class="ip-titulo" translate="no">{ip.titulo}</span>
+                  <span class="tipo">{t(ip.tipo)}</span>
+                  <span class="visually-hidden">{t('Ver ficha del proyecto')}</span>
                 </a>
               </li>
             )),
@@ -41,6 +52,7 @@ const base = import.meta.env.BASE_URL;
         }
       </ul>
     </div>
+    <ul class="seleccion" hidden aria-label={t('Proyectos de ficción')}></ul>
   </div>
 </section>
 
@@ -50,7 +62,37 @@ const base = import.meta.env.BASE_URL;
 
   .sec-title {
     font-size: clamp(2rem, 5vw, 3.6rem);
-    margin-bottom: 42px;
+    margin-bottom: 22px;
+  }
+  .filtros:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtros button {
+    border: 1px solid #444; color: var(--silver); background: var(--surface);
+    font: inherit; font-size: .82rem; padding: 8px 18px; cursor: pointer;
+  }
+  .filtros button:hover { color: var(--light); border-color: var(--accent); }
+  .filtros button[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
+  .seleccion:not([hidden]) {
+    list-style: none; display: flex; justify-content: center; gap: 16px;
+    flex-wrap: wrap; margin: auto; padding: 12px var(--gutter); max-width: 1416px;
+  }
+  .seleccion .ip-item { flex-basis: calc((100% - 48px) / 4); min-width: 0; }
+  .seleccion:has(> :nth-child(6)) { max-width: 1070px; }
+  .seleccion:has(> :nth-child(6)) .ip-item { flex-basis: calc((100% - 32px) / 3); }
+  .estado {
+    position: absolute; top: 5%; left: 6%; z-index: 2; font-size: clamp(.54rem, 1.2vw, .72rem);
+    text-transform: uppercase; font-weight: 700; padding: 5px 9px; background: var(--accent); color: #000;
+  }
+  .carrusel:not(.auto) [aria-hidden="true"] { display: none; }
+  @media(max-width:850px) {
+    .seleccion:not([hidden]) { gap:12px; max-width: 720px; }
+    .seleccion .ip-item, .seleccion:has(> :nth-child(6)) .ip-item { flex-basis: calc(50% - 6px); }
+    .seleccion .ip { padding: 9px; }
+    .seleccion .ip-titulo { font-size: clamp(1rem,4vw,1.45rem); }
+    .seleccion .tipo { font-size: clamp(.54rem,1.8vw,.7rem); letter-spacing:.08em; }
+  }
+  @media(max-width:540px) {
+    .filtros:not([hidden]) { display:grid; grid-template-columns: 1fr 1fr; }
+    .filtros button { padding: 9px 3px; font-size: .76rem; }
   }
 
   .carrusel {
@@ -145,11 +187,35 @@ const base = import.meta.env.BASE_URL;
 
   const carrusel = document.querySelector<HTMLElement>('[data-franja-ficcion]');
   const pista = carrusel?.querySelector<HTMLElement>('.pista');
-  if (carrusel && pista) {
+  const filtros = document.querySelector<HTMLElement>('#ficcion .filtros');
+  const seleccion = document.querySelector<HTMLElement>('#ficcion .seleccion');
+  if (carrusel && pista && filtros && seleccion) {
+    const botones = [...filtros.querySelectorAll('button')];
+    const originales = [...pista.querySelectorAll<HTMLElement>('.ip-item:not([aria-hidden])')];
+    filtros.hidden = false;
+    const filtrar = (grupo: string) => {
+      const todas = grupo === 'todas';
+      botones.forEach(b => b.setAttribute('aria-pressed', String(b.value === grupo)));
+      seleccion.replaceChildren(...originales
+        .filter(item => item.dataset.grupos?.split(' ').includes(grupo))
+        .map(item => item.cloneNode(true)));
+      seleccion.hidden = todas;
+      carrusel.hidden = !todas;
+    };
+    botones.forEach(b => b.addEventListener('click', () => {
+      filtrar(b.value);
+      const url = new URL(location.href);
+      if (b.value === 'todas') url.searchParams.delete('historias');
+      else url.searchParams.set('historias', b.value);
+      url.hash = 'ficcion';
+      history.replaceState(history.state, '', url);
+    }));
     const tienePuntero = window.matchMedia('(hover: hover)');
     montarFranja(carrusel, pista, {
-      frenada: () => tienePuntero.matches && Boolean(carrusel.querySelector('.ip:hover')),
+      frenada: () => carrusel.hidden || (tienePuntero.matches && Boolean(carrusel.querySelector('.ip:hover'))),
       arrastrarMouse: true,
     });
+    const inicial = new URLSearchParams(location.search).get('historias');
+    if (inicial && botones.some(b => b.value === inicial)) filtrar(inicial);
   }
 </script>

@@ -1,26 +1,28 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import Logo from './Logo.astro';
 import { redes, site, contacto, talento } from '~/data/site';
 
 const year = new Date().getFullYear();
-const mailtoTalento = `mailto:${contacto.email}?subject=${encodeURIComponent(talento.asunto)}`;
+const mailtoTalento = `mailto:${contacto.email}?subject=${encodeURIComponent(t(talento.asunto))}`;
 interface Props { homeLinks?: boolean; }
 const { homeLinks = false } = Astro.props;
-const prefix = homeLinks ? import.meta.env.BASE_URL : '';
+const prefix = homeLinks ? home : '';
 ---
 
 <footer>
   <div class="wrap">
     <div class="foot-main">
-      <a class="foot-logo" href={`${prefix}#top`} aria-label={`${site.shortName} — volver arriba`}>
+      <a class="foot-logo" href={`${prefix}#top`} aria-label={`${site.shortName} — ${t('volver arriba')}`}>
         <Logo variant="lockup" height={92} />
       </a>
       <div class="foot-centro">
-        <p class="foot-slogan">{site.tagline}</p>
-        <nav class="redes" aria-label="Redes sociales">
+        <p class="foot-slogan">{t(site.tagline)}</p>
+        <nav class="redes" aria-label={t('Redes sociales')}>
           {
             redes.map((r) => (
-              <a href={r.href} rel="noopener" target="_blank">
+              <a href={r.label === 'WhatsApp' ? r.href.replace(encodeURIComponent(contacto.whatsappMensaje), encodeURIComponent(t(contacto.whatsappMensaje))) : r.href} rel="noopener" target="_blank">
                 {r.label}
               </a>
             ))
@@ -30,7 +32,7 @@ const prefix = homeLinks ? import.meta.env.BASE_URL : '';
       {/* El foco del sitio hoy son las marcas; el talento queda acá abajo para
           no competir con el CTA comercial. */}
       <p class="talento">
-        {talento.texto} <a href={mailtoTalento}>{talento.label} ↗</a>
+        {t(talento.texto)} <a href={mailtoTalento}>{t(talento.label)} ↗</a>
       </p>
     </div>
     <p class="foot-note">© {year} {site.name} · {site.city}, {site.country}</p>

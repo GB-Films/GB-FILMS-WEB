@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 /**
  * Recuadro 16:9 con botón de play. Lo que venga por el slot se dibuja *dentro*
  * del recuadro, encima del video, y desaparece al apretar play.
@@ -28,7 +30,7 @@ const { label, todo, videoUrl, posterUrl, class: extraClass } = Astro.props;
   </div>
 
   <div class="centro" data-centro>
-    <button type="button" class="play" aria-label={`Reproducir: ${label}`}>
+    <button type="button" class="play" aria-label={`${t('Reproducir')} · ${label}`}>
       <span aria-hidden="true">▶</span>
     </button>
     <span class="cap">{label}</span>

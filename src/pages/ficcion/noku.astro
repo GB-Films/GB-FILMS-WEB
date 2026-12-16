@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import Laminas from '~/components/LaminasNoku.astro';
 import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
@@ -17,143 +19,143 @@ const secciones = ['Tráiler', 'Premios', 'Historia', 'Personajes', 'Escenarios'
 const id = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
 ---
-<Base title="Noku | Gran Berta Films" description={film.sinopsis} ogImage="noku/portada.webp">
+<Base title="Noku | Gran Berta Films" description={t(film.sinopsis!)} ogImage="noku/portada.webp">
   <Nav homeLinks />
   <main id="main">
     <header>
-      <a class="back" href={base + '#ficcion'}>← Ficción</a>
+      <a class="back" href={home + '#ficcion'}>← {t('Ficción')}</a>
       <h1 class="visually-hidden">Noku</h1>
       <picture>
         <source media="(min-width: 681px)" srcset={dir + 'portada.webp'} width="2080" height="1170" />
-        <Image src={poster} alt="Noku, una película de Guido Boetsch" width={810} loading="eager" fetchpriority="high" />
+        <Image src={poster} alt={t('Noku, una película de Guido Boetsch')} width={810} loading="eager" fetchpriority="high" />
       </picture>
       <div class="intro">
-        <p class="eyebrow">Animación y ciencia ficción · {film.anio} · {film.duracion}</p>
-        <p>{film.sinopsis}</p>
+        <p class="eyebrow">{t('Animación y ciencia ficción')} · {film.anio} · {film.duracion}</p>
+        <p>{t(film.sinopsis!)}</p>
         <div class="actions">
-          <a class="primary" data-film href={youtube}>▶ &nbsp; Ver el corto</a>
-          <a href="#trailer">Ver tráiler</a>
+          <a class="primary" data-film href={youtube}>▶ &nbsp; {t('Ver el corto')}</a>
+          <a href="#trailer">{t('Ver tráiler')}</a>
         </div>
       </div>
     </header>
 
-    <nav aria-label="Dentro de Noku" class="index">
-      {secciones.map(s => <a href={'#' + id(s)}>{s}</a>)}
+    <nav aria-label={t('Dentro de Noku')} class="index">
+      {secciones.map(s => <a href={'#' + id(s)}>{t(s)}</a>)}
     </nav>
     <div class="wrap">
       <section id="trailer">
-        <div class="heading"><h2>Tráiler</h2><span>00:57</span></div>
-        <video playsinline controls preload="none" poster={dir + 'avance.webp'} aria-label="Tráiler de Noku" src={dir + 'trailer.mp4'}></video>
+        <div class="heading"><h2>{t('Tráiler')}</h2><span>00:57</span></div>
+        <video playsinline controls preload="none" poster={dir + 'avance.webp'} aria-label={t('Tráiler de Noku')} src={dir + 'trailer.mp4'}></video>
       </section>
       <section id="premios" aria-labelledby="festival">
         <div>
           <h2 class="eyebrow" id="festival">{festival}</h2>
-          {premios.map(premio => <h3>{premio}</h3>)}
-          <p>{entrega}</p>
+          {premios.map(premio => <h3>{t(premio)}</h3>)}
+          <p>{t(entrega)}</p>
         </div>
-        <blockquote>«{cita}»<cite>{film.direccion} · Guion y dirección</cite></blockquote>
+        <blockquote>«{t(cita)}»<cite>{film.direccion} · {t('Guion y dirección')}</cite></blockquote>
       </section>
       <section id="historia">
         <div class="split">
           <div>
-            <p class="eyebrow">La historia</p>
-            <h2>Una cena en Nokura</h2>
-            {historia.map(p => <p>{p}</p>)}
+            <p class="eyebrow">{t('La historia')}</p>
+            <h2>{t('Una cena en Nokura')}</h2>
+            {historia.map(p => <p>{t(p)}</p>)}
           </div>
-          <img loading="lazy" src={dir + 'familia.webp'} alt="Los cinco Narg cenan alrededor de la mesa" />
+          <img loading="lazy" src={dir + 'familia.webp'} alt={t('Los cinco Narg cenan alrededor de la mesa')} />
         </div>
-        {preguntas.map(([p, respuesta]) => <details><summary>{p}</summary><p>{respuesta}</p>{p === preguntas[2][0] && <Laminas ids={[60,61,54]} />}</details>)}
+        {preguntas.map(([p, respuesta]) => <details><summary>{t(p)}</summary><p>{t(respuesta)}</p>{p === preguntas[2][0] && <Laminas ids={[60,61,54]} />}</details>)}
       </section>
       <section id="personajes">
-        <p class="eyebrow">Personajes</p>
-        <h2>La familia Narg</h2>
+        <p class="eyebrow">{t('Personajes')}</p>
+        <h2>{t('La familia Narg')}</h2>
         <div class="grid familia">
           {familia.map(([nombre, texto]) => <article>
             <img loading="lazy" src={dir + id(nombre) + '.webp'} alt={nombre} />
-            <h3>{nombre}</h3><p>{texto}</p>
+            <h3>{nombre}</h3><p>{t(texto)}</p>
           </article>)}
         </div>
         <Laminas ids={[39,41,42,38,40]} />
       </section>
       <section id="escenarios">
-        <p class="eyebrow">Escenarios</p>
-        <h2>De Giomra a la casa de Aum</h2>
+        <p class="eyebrow">{t('Escenarios')}</p>
+        <h2>{t('De Giomra a la casa de Aum')}</h2>
         <div class="grid dos">
-          <article><img loading="lazy" src={dir + 'giomra.webp'} alt="El cielo de Nokura con Giomra al fondo" />
-          <h3>El cielo</h3><p>Giomra ocupa el horizonte. A ras del suelo, el techo de una casa puede confundirse con una colina.</p></article>
-          <article><img loading="lazy" src={dir + 'habitacion.webp'} alt="Aum en su dormitorio con dibujos de naves en la pared" />
-          <h3>Bajo tierra</h3><p>En el cuarto de Aum, los dibujos de naves cubren las paredes de piedra. Una ventana redonda le deja ver un pedacito del cielo.</p></article>
+          <article><img loading="lazy" src={dir + 'giomra.webp'} alt={t('El cielo de Nokura con Giomra al fondo')} />
+          <h3>{t('El cielo')}</h3><p>{t('Giomra ocupa el horizonte. A ras del suelo, el techo de una casa puede confundirse con una colina.')}</p></article>
+          <article><img loading="lazy" src={dir + 'habitacion.webp'} alt={t('Aum en su dormitorio con dibujos de naves en la pared')} />
+          <h3>{t('Bajo tierra')}</h3><p>{t('En el cuarto de Aum, los dibujos de naves cubren las paredes de piedra. Una ventana redonda le deja ver un pedacito del cielo.')}</p></article>
         </div>
-        <p>La luna más grande, Nhor, es de color tierra. Fyl es más chica y gris. Sus cráteres guardan la huella de un antiguo choque entre las dos.</p>
+        <p>{t('La luna más grande, Nhor, es de color tierra. Fyl es más chica y gris. Sus cráteres guardan la huella de un antiguo choque entre las dos.')}</p>
         <Laminas ids={[16,15,14]} />
         <h3>Nokura</h3>
-        <p>Los Noku excavan sus casas en los meteoritos que caen sobre el planeta. Los caminos unen las piedras allí donde cayeron. Así se dibuja el mapa del pueblo.</p>
+        <p>{t('Los Noku excavan sus casas en los meteoritos que caen sobre el planeta. Los caminos unen las piedras allí donde cayeron. Así se dibuja el mapa del pueblo.')}</p>
         <Laminas ids={[12,13,7,34,35,11,36]} />
       </section>
       <section id="naturaleza">
         <div class="split">
           <div>
-            <p class="eyebrow">Flora y fauna</p>
-            <h2>La vida en Noku</h2>
-            <p>En Nokura, la vegetación cubre los techos de las viviendas y crece entre los cristales azules. Las copas anchas de los árboles sobresalen por encima de las casas.</p>
-            <p>Entre las plantas de color cobre aparecen hongos y cristales que brillan de noche. Cuando los Noku excavan un meteorito para hacer su casa, dejan los cristales en las paredes para iluminar los cuartos.</p>
+            <p class="eyebrow">{t('Flora y fauna')}</p>
+            <h2>{t('La vida en Noku')}</h2>
+            <p>{t('En Nokura, la vegetación cubre los techos de las viviendas y crece entre los cristales azules. Las copas anchas de los árboles sobresalen por encima de las casas.')}</p>
+            <p>{t('Entre las plantas de color cobre aparecen hongos y cristales que brillan de noche. Cuando los Noku excavan un meteorito para hacer su casa, dejan los cristales en las paredes para iluminar los cuartos.')}</p>
           </div>
-          <figure><img loading="lazy" src={dir + 'casa.webp'} alt="Casa semienterrada con techo vegetal, árboles y cristales" /><figcaption>Arte conceptual · Vivienda de Nokura</figcaption></figure>
+          <figure><img loading="lazy" src={dir + 'casa.webp'} alt={t('Casa semienterrada con techo vegetal, árboles y cristales')} /><figcaption>{t('Arte conceptual · Vivienda de Nokura')}</figcaption></figure>
         </div>
         <Laminas ids={[9,8,10,17]} />
-        <h3>¿Semilla o brukka?</h3>
-        <p>Es el juego que Teno le propone a Aum en la cena. El brukka es un animal de cuatro patas que esconde la cabeza y las patas bajo un caparazón mineral. Cerrado, se confunde con una piedra. Hay que esperar a que se mueva.</p>
+        <h3>{t('¿Semilla o brukka?')}</h3>
+        <p>{t('Es el juego que Teno le propone a Aum en la cena. El brukka es un animal de cuatro patas que esconde la cabeza y las patas bajo un caparazón mineral. Cerrado, se confunde con una piedra. Hay que esperar a que se mueva.')}</p>
         <Laminas ids={[50,51,55]} />
       </section>
       <section id="objetos">
-        <p class="eyebrow">Diseño de utilería</p>
-        <h2>Objetos de otro mundo</h2>
+        <p class="eyebrow">{t('Diseño de utilería')}</p>
+        <h2>{t('Objetos de otro mundo')}</h2>
         <div class="grid dos">
           {objetos.map(([nombre, texto], i) => <article>
-            <img loading="lazy" src={dir + fotos[i] + '.webp'} alt={nombre} />
-            <h3>{nombre}</h3><p>{texto}</p>
+            <img loading="lazy" src={dir + fotos[i] + '.webp'} alt={t(nombre)} />
+            <h3>{t(nombre)}</h3><p>{t(texto)}</p>
           </article>)}
         </div>
         {colecciones.map(([grupo, ids], i) => <details open={i===0}>
-          <summary>{grupo} ({ids.length})</summary>
-          {i===1 && <p>El guiku es un guiso espeso. Las semillas koru absorben el caldo, las raíces le dan su color bordó y, en la receta de los Narg, también lleva brukka.</p>}
+          <summary>{t(grupo)} ({ids.length})</summary>
+          {i===1 && <p>{t('El guiku es un guiso espeso. Las semillas koru absorben el caldo, las raíces le dan su color bordó y, en la receta de los Narg, también lleva brukka.')}</p>}
           <Laminas ids={ids} />
         </details>)}
       </section>
       <section id="proceso">
-        <p class="eyebrow">Proceso creativo</p>
-        <h2>Cómo hicimos Noku</h2>
+        <p class="eyebrow">{t('Proceso creativo')}</p>
+        <h2>{t('Cómo hicimos Noku')}</h2>
         <div class="split">
-          <figure><img loading="lazy" src={dir + 'nokura.webp'} alt="Vista panorámica de las casas y jardines de Nokura" /><figcaption>Arte conceptual · El pueblo de día</figcaption></figure>
-          <div>{proceso.map(([titulo, texto]) => <article><h3>{titulo}</h3><p>{texto}</p></article>)}</div>
+          <figure><img loading="lazy" src={dir + 'nokura.webp'} alt={t('Vista panorámica de las casas y jardines de Nokura')} /><figcaption>{t('Arte conceptual · El pueblo de día')}</figcaption></figure>
+          <div>{proceso.map(([titulo, texto]) => <article><h3>{t(titulo)}</h3><p>{t(texto)}</p></article>)}</div>
         </div>
-        <div class="grid dos"><img loading="lazy" src={dir + 'flora.webp'} alt="Aum entre arbustos y cristales en la superficie de Noku" /><img loading="lazy" src={dir + 'cristal.webp'} alt="Baro con el control del televisor de piedra" /></div>
+        <div class="grid dos"><img loading="lazy" src={dir + 'flora.webp'} alt={t('Aum entre arbustos y cristales en la superficie de Noku')} /><img loading="lazy" src={dir + 'cristal.webp'} alt={t('Baro con el control del televisor de piedra')} /></div>
         {rodaje.map(([pregunta, respuesta]) => (
-          <details><summary>{pregunta}</summary><p>{respuesta}</p></details>
+          <details><summary>{t(pregunta)}</summary><p>{t(respuesta)}</p></details>
         ))}
       </section>
       <section id="creditos">
-        <h2>Créditos</h2>
+        <h2>{t('Créditos')}</h2>
         <dl>
           {equipo.map(([rol, nombre, detalle]) => (
             <div>
-              <dt>{rol}</dt>
-              <dd><strong>{nombre}</strong>{detalle && <p>{detalle}</p>}</dd>
+              <dt>{t(rol)}</dt>
+              <dd><strong>{nombre.includes(' y ') ? t(nombre) : nombre}</strong>{detalle && <p>{t(detalle)}</p>}</dd>
             </div>
           ))}
         </dl>
-        <h3>Agradecimientos</h3><p>{gracias.join(' · ')}</p>
-        <div class="actions"><a data-film class="primary" href={youtube}>▶ &nbsp; Ver el corto</a><a href={base + '#ficcion'}>Más ficción</a></div>
+        <h3>{t('Agradecimientos')}</h3><p>{gracias.join(' · ')}</p>
+        <div class="actions"><a data-film class="primary" href={youtube}>▶ &nbsp; {t('Ver el corto')}</a><a href={home + '#ficcion'}>{t('Más ficción')}</a></div>
       </section>
     </div>
-    <dialog class="visor" aria-label="Galería de arte">
-      <form method="dialog"><strong aria-live="polite"></strong><button autofocus aria-label="Cerrar imagen">Cerrar ×</button></form>
+    <dialog class="visor" aria-label={t('Galería de arte')}>
+      <form method="dialog"><strong aria-live="polite"></strong><button autofocus aria-label={t('Cerrar imagen')}>{t('Cerrar')} ×</button></form>
       <img alt="" />
-      <div class="pasos"><button data-step="-1">← Anterior</button><button data-step="1">Siguiente →</button></div>
+      <div class="pasos"><button data-step="-1">{t('← Anterior')}</button><button data-step="1">{t('Siguiente →')}</button></div>
     </dialog>
-    <dialog class="cine" aria-label="Ver Noku">
-      <form method="dialog"><strong>Noku</strong><button autofocus aria-label="Cerrar reproductor">Cerrar ×</button></form>
-      <iframe title="Noku, cortometraje completo" data-src={'https://www.youtube.com/embed/' + videoId + '?autoplay=1'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <dialog class="cine" aria-label={t('Ver Noku')}>
+      <form method="dialog"><strong>Noku</strong><button autofocus aria-label={t('Cerrar reproductor')}>{t('Cerrar')} ×</button></form>
+      <iframe title={t('Noku, cortometraje completo')} data-src={'https://www.youtube.com/embed/' + videoId + '?autoplay=1'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
     </dialog>
   </main>
   <Footer homeLinks />

@@ -1,26 +1,27 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { contacto } from '~/data/site';
 
-const mailto = `mailto:${contacto.email}?subject=${encodeURIComponent(contacto.emailAsunto)}`;
+const mailto = `mailto:${contacto.email}?subject=${encodeURIComponent(t(contacto.emailAsunto))}`;
 const waHref = contacto.whatsapp
-  ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(contacto.whatsappMensaje)}`
+  ? `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(t(contacto.whatsappMensaje))}`
   : null;
 ---
 
 <section id="contacto" class="contacto">
   <div class="wrap">
-    <p class="kicker">Marcas y agencias</p>
-    <h2 class="sec-title">¿Tenés un proyecto?<br />Hagámoslo.</h2>
+    <p class="kicker">{t('Marcas y agencias')}</p>
+    <h2 class="sec-title">{t('¿Tenés un proyecto?')}<br />{t('Hagámoslo.')}</h2>
     <p class="bajada">
-      Publicidad, contenido digital, videoclips o algo que todavía no tiene nombre.
-      Contanos qué necesitás y te volvemos con una propuesta.
+      {t('Publicidad, contenido digital, videoclips o algo que todavía no tiene nombre. Contanos qué necesitás y te volvemos con una propuesta.')}
     </p>
 
     <div class="botones">
       {
         waHref ? (
           <a class="btn btn-primario" href={waHref} target="_blank" rel="noopener">
-            Escribinos por WhatsApp →
+            {t('Escribinos por WhatsApp')} →
           </a>
         ) : (
           /* TODO: activar cuando exista el WhatsApp Business de GB Films

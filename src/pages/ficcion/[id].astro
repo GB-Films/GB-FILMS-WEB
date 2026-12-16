@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
@@ -12,35 +14,36 @@ export function getStaticPaths() {
 }
 
 const { ip, index } = Astro.props;
-const base = import.meta.env.BASE_URL;
+const base = home;
 const anterior = ips[(index - 1 + ips.length) % ips.length];
 const siguiente = ips[(index + 1) % ips.length];
 const datosBasicos = [
-  { label: 'Formato', value: ip.tipo },
-  ...(ip.generos?.length ? [{ label: 'Género', value: ip.generos.join(' · ') }] : []),
+  { label: 'Formato', value: t(ip.tipo) },
+  ...(ip.estado ? [{ label: 'Estado', value: t(ip.estado) }] : []),
+  ...(ip.generos?.length ? [{ label: 'Género', value: ip.generos.map(t).join(' · ') }] : []),
   ...(ip.anio ? [{ label: 'Año', value: ip.anio }] : []),
   ...(ip.duracion ? [{ label: 'Duración', value: ip.duracion }] : []),
   ...(ip.episodios ? [{ label: 'Episodios', value: String(ip.episodios) }] : []),
 ];
 const creditos = [
   ...(ip.direccion ? [{ label: 'Dirección', value: ip.direccion }] : []),
-  ...(ip.guion ? [{ label: 'Guion', value: ip.guion }] : []),
+  ...(ip.guion ? [{ label: 'Guion', value: ip.guion.includes(' y ') ? t(ip.guion) : ip.guion }] : []),
   ...(ip.elenco?.length ? [{ label: 'Elenco', value: ip.elenco.join(' · ') }] : []),
 ];
 ---
 
-<Base title={`${ip.titulo} | Gran Berta Films`} description={ip.sinopsis ?? `${ip.titulo}, un proyecto de ficción de Gran Berta Films.`}>
+<Base title={`${ip.titulo} | Gran Berta Films`} description={ip.sinopsis ? t(ip.sinopsis) : `${ip.titulo}, ${ip.estado ? t(ip.estado) : t('un proyecto de ficción de Gran Berta Films.')}`}>
   <Nav homeLinks />
   <main id="main" class="proyecto">
     <div class="wrap">
-      <a class="volver" href={`${base}#ficcion`}>← Volver</a>
+      <a class="volver" href={`${base}#ficcion`}>← {t('Volver')}</a>
 
       <div class="contenido">
         <div class="afiche">
           {ip.poster && (
             <Image
               src={ip.poster}
-              alt={`Póster de ${ip.titulo}`}
+              alt={ip.titulo}
               width={940}
               widths={[360, 720, 940]}
               sizes="(max-width: 800px) 90vw, 430px"
@@ -51,32 +54,32 @@ const creditos = [
 
         <div class="detalle">
           <header class="cabecera">
-            <p class="kicker">Gran Berta Films <span aria-hidden="true">/</span> {ip.tipo}</p>
-            <h1>{ip.titulo}</h1>
-            {ip.gancho && <p class="gancho">{ip.gancho}</p>}
+            <p class="kicker">Gran Berta Films <span aria-hidden="true">/</span> {t(ip.tipo)}</p>
+            <h1 translate="no">{ip.titulo}</h1>
+            {ip.gancho && <p class="gancho">{t(ip.gancho)}</p>}
             <span class="numero" aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(ips.length).padStart(2, '0')}</span>
           </header>
 
-          <section class="historia" aria-labelledby="historia-titulo">
-            <h2 class="etiqueta" id="historia-titulo">La historia</h2>
+          {(!ip.estado || ip.sinopsis) && <section class="historia" aria-labelledby="historia-titulo">
+            <h2 class="etiqueta" id="historia-titulo">{t('La historia')}</h2>
             {ip.sinopsis ? (
-              <p>{ip.sinopsis}</p>
+              <p>{t(ip.sinopsis)}</p>
             ) : (
-              <p class="pendiente">La sinopsis oficial de este proyecto está en preparación.</p>
+              <p class="pendiente">{t('La sinopsis oficial de este proyecto está en preparación.')}</p>
             )}
             {ip.link && (
               <a class="ver" href={ip.link.url} target="_blank" rel="noopener noreferrer">
-                {ip.link.label} ↗
+                {t(ip.link.label)} ↗
               </a>
             )}
-          </section>
+          </section>}
 
-          <section class="datos" aria-label="Datos básicos del proyecto">
-            <h2 class="etiqueta">Datos básicos</h2>
+          <section class="datos" aria-label={t('Datos básicos')}>
+            <h2 class="etiqueta">{t('Datos básicos')}</h2>
             <dl>
               {datosBasicos.map((dato) => (
                 <div>
-                  <dt>{dato.label}</dt>
+                  <dt>{t(dato.label)}</dt>
                   <dd>{dato.value}</dd>
                 </div>
               ))}
@@ -86,12 +89,12 @@ const creditos = [
       </div>
 
       {creditos.length > 0 && (
-        <section class="creditos" aria-label="Créditos del proyecto">
-          <h2 class="etiqueta">Créditos</h2>
+        <section class="creditos" aria-label={t('Créditos')}>
+          <h2 class="etiqueta">{t('Créditos')}</h2>
           <dl>
             {creditos.map((dato) => (
               <div>
-                <dt>{dato.label}</dt>
+                <dt>{t(dato.label)}</dt>
                 <dd>{dato.value}</dd>
               </div>
             ))}
@@ -99,13 +102,13 @@ const creditos = [
         </section>
       )}
 
-      <nav class="otros" aria-label="Otros proyectos">
+      <nav class="otros" aria-label={t('Otros proyectos')}>
         <a href={`${base}ficcion/${anterior.id}/`}>
-          <span>← Proyecto anterior</span>
+          <span>← {t('Proyecto anterior')}</span>
           <strong>{anterior.titulo}</strong>
         </a>
         <a href={`${base}ficcion/${siguiente.id}/`}>
-          <span>Proyecto siguiente →</span>
+          <span>{t('Proyecto siguiente')} →</span>
           <strong>{siguiente.titulo}</strong>
         </a>
       </nav>

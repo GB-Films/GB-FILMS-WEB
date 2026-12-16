@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { equipo, manifiesto } from '~/data/equipo';
 
 // Duplicado para que el loop de la franja no tenga costura; la copia va
@@ -6,7 +8,7 @@ import { equipo, manifiesto } from '~/data/equipo';
 const copias = [false, true];
 ---
 
-<section id="nosotros" aria-label="Nosotros">
+<section id="nosotros" aria-label={t('Nosotros')}>
   {/* El foco alinea el manifiesto y los retratos al navegar. */}
   <div data-focus>
   <div class="wrap manifiesto-wrap">
@@ -14,13 +16,13 @@ const copias = [false, true];
       <div class="manifiesto-layout" data-manifiesto>
         <div class="manifiesto-copy">
           {manifiesto.estrofas.slice(0, 2).map((estrofa) => (
-            <p>{estrofa.map((frase) => frase.join(' ')).join(' ')}</p>
+            <p>{t(estrofa.map((frase) => frase.join(' ')).join(' '))}</p>
           ))}
         </div>
 
-        <div class="manifiesto-cierre" aria-label="Son ellos, somos nosotros, sos vos">
+        <div class="manifiesto-cierre" aria-label={manifiesto.estrofas[2].map(f => t(f.join(' '))).join(' ')}>
           {manifiesto.estrofas[2].map((frase, i) => (
-            <p class:list={['cierre-line', { 'cierre-accent': i === 2 }]}>{frase.join(' ')}</p>
+            <p class:list={['cierre-line', { 'cierre-accent': i === 2 }]}>{t(frase.join(' '))}</p>
           ))}
         </div>
       </div>
@@ -37,7 +39,7 @@ const copias = [false, true];
           <article class="card">
             <button type="button" class="mas" aria-expanded="false" tabindex={clon ? -1 : undefined}>
               <span aria-hidden="true">+</span>
-              <span class="visually-hidden">Ver más sobre {m.nombre}</span>
+              <span class="visually-hidden">{t('Ver más sobre')} {m.nombre}</span>
             </button>
             <div class="foto">
               {m.foto ? (
@@ -48,11 +50,11 @@ const copias = [false, true];
             </div>
             <div class="base">
               <h3>{m.nombre}</h3>
-              <span class="rol">{m.rol}</span>
+              <span class="rol">{t(m.rol)}</span>
             </div>
             <div class="velo">
-              <p class="linea">{m.linea}</p>
-              <p>{m.bio}</p>
+              <p class="linea">{t(m.linea)}</p>
+              <p>{t(m.bio)}</p>
             </div>
           </article>
           </li>

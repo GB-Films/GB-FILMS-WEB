@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t } = textos(Astro.url);
 import { site } from '~/data/site';
 const reelBackground = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.mp4`;
 const reelPoster = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.webp`;
@@ -10,13 +12,13 @@ const reelPoster = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.webp`;
   </div>
   <div class="wrap">
     <p class="hero-kicker">{site.name} · {site.city}</p>
-    <h1 class="hero-title" aria-label="Hacemos cultura.">Hacemos<br /><span class="hero-word" data-hero-word aria-hidden="true">Cultura.</span></h1>
+    <h1 class="hero-title" aria-label={t(site.tagline)}>{t('Hacemos')}<br /><span class="hero-word" data-hero-word aria-hidden="true">{t('Cultura.')}</span></h1>
     <p class="hero-sub">
-      Publicidades, contenido digital, videoclips y ficción.<br />
-      <strong>La cultura no se observa, se hace.</strong>
+      {t('Publicidades, contenido digital, videoclips y ficción.')}<br />
+      <strong>{t('La cultura no se observa, se hace.')}</strong>
     </p>
   </div>
-  <span class="scroll-hint" aria-hidden="true">Scrolleá ↓</span>
+  <span class="scroll-hint" aria-hidden="true">{t('Scrolleá')} ↓</span>
 </header>
 
 <style>
@@ -75,6 +77,7 @@ const reelPoster = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.webp`;
     position: relative;
   }
 
+  :global(html[lang="fr"]) .hero-title { font-size: min(12vw, 8.2rem); }
   .hero-word {
     color: var(--accent);
     white-space: nowrap;
@@ -126,17 +129,18 @@ const reelPoster = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.webp`;
   if (palabra) {
     palabra.classList.add('escribiendo');
     if (!reducedMotion.matches) {
-      const pasos = [
+      const final = palabra.textContent ?? '';
+      const pasos: readonly (readonly [string, number])[] = document.documentElement.lang === 'es' ? [
         ['C', 180], ['CU', 180], ['CUL', 180], ['CULO', 180], ['CULOS', 560],
         ['CULO', 180], ['CUL', 260], ['CULT', 160], ['CULTU', 160],
         ['CULTUR', 160], ['CULTURA', 280], ['CULTURA.', 0],
-      ] as const;
+      ] : Array.from(final, (_, i) => [final.slice(0, i + 1), 155] as const);
       palabra.textContent = '';
       let paso = 0;
       let temporizador: number;
       const escribir = () => {
         if (reducedMotion.matches || paso >= pasos.length) {
-          palabra.textContent = 'Cultura.';
+          palabra.textContent = final;
           return;
         }
         const [texto, espera] = pasos[paso++];
@@ -147,7 +151,7 @@ const reelPoster = `${import.meta.env.BASE_URL}reel/gb-films-fondo-v06.webp`;
       reducedMotion.addEventListener('change', () => {
         if (reducedMotion.matches) {
           window.clearTimeout(temporizador);
-          palabra.textContent = 'Cultura.';
+          palabra.textContent = final;
         }
       });
     }

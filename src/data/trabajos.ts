@@ -1,3 +1,4 @@
+import agente from '../assets/ficcion/super-agente-700.svg';
 import archivoX from '../assets/ficcion/archivo-x.jpg';
 import jubilada from '../assets/ficcion/jubilada-y-peligrosa.jpg';
 import ruma from '../assets/ficcion/ruma.jpg';
@@ -171,7 +172,8 @@ export type Ip = {
   /** slug estable: define la URL pública de su ficha */
   id: string;
   titulo: string;
-  tipo: string;
+  tipo: 'Serie' | 'Short Film';
+  estado?: 'En producción';
   gancho?: string;
   sinopsis?: string;
   generos?: string[];
@@ -193,6 +195,13 @@ export type Ip = {
 // para El Condenado y El Sonido del Viento, SINOPSIS-cortos Santi.docx.
 // No inventar sinopsis ni créditos donde todavía no hay información confirmada.
 export const ips: Ip[] = [
+  {
+    id: 'super-agente-700',
+    titulo: 'Super Agente 700',
+    tipo: 'Serie',
+    estado: 'En producción',
+    poster: agente,
+  },
   {
     id: 'archivo-x',
     titulo: 'Archivo X',

@@ -1,3 +1,4 @@
+import { interfaz } from '~/data/interfaz';
 import '~/styles/reproductor-pieza.css';
 
 function boton(texto: string, etiqueta: string) {
@@ -18,7 +19,7 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
   const marco = document.createElement('div');
   marco.className = 'reproductor-pieza';
   marco.setAttribute('role', 'group');
-  marco.setAttribute('aria-label', `Reproductor de ${titulo}`);
+  marco.setAttribute('aria-label', `${interfaz('Reproductor de')} ${titulo}`);
 
   const video = document.createElement('video');
   video.playsInline = true;
@@ -29,7 +30,7 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
 
   const controles = document.createElement('div');
   controles.className = 'reproductor-pieza-controles';
-  const play = boton('▶', 'Reproducir');
+  const play = boton('▶', interfaz('Reproducir'));
   const progreso = document.createElement('input');
   progreso.type = 'range';
   progreso.min = '0';
@@ -37,11 +38,11 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
   progreso.step = 'any';
   progreso.value = '0';
   progreso.disabled = true;
-  progreso.setAttribute('aria-label', 'Posición del video');
+  progreso.setAttribute('aria-label', interfaz('Posición del video'));
   const tiempo = document.createElement('span');
   tiempo.className = 'reproductor-pieza-tiempo';
-  const audio = boton('♪', 'Silenciar');
-  const pantalla = boton('⛶', 'Pantalla completa');
+  const audio = boton('♪', interfaz('Silenciar'));
+  const pantalla = boton('⛶', interfaz('Pantalla completa'));
   const estado = document.createElement('p');
   estado.className = 'reproductor-pieza-estado';
   estado.setAttribute('role', 'status');
@@ -56,7 +57,7 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
     tiempo.textContent = `${reloj(video.currentTime)} / ${reloj(duracion)}`;
     const pausa = video.paused || video.ended;
     play.textContent = pausa ? '▶' : 'Ⅱ';
-    play.title = pausa ? 'Reproducir' : 'Pausar';
+    play.title = pausa ? interfaz('Reproducir') : interfaz('Pausar');
     play.setAttribute('aria-label', play.title);
   };
   const alternar = () => {
@@ -75,7 +76,7 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
   audio.addEventListener('click', () => {
     video.muted = !video.muted;
     audio.textContent = video.muted ? '×♪' : '♪';
-    audio.title = video.muted ? 'Activar sonido' : 'Silenciar';
+    audio.title = video.muted ? interfaz('Activar sonido') : interfaz('Silenciar');
     audio.setAttribute('aria-label', audio.title);
   });
   pantalla.hidden = !document.fullscreenEnabled;
@@ -84,12 +85,12 @@ export function montarReproductorPieza(visor: HTMLElement, fuente: string, poste
     else void marco.requestFullscreen().catch(() => {});
   });
   marco.addEventListener('fullscreenchange', () => {
-    pantalla.title = document.fullscreenElement === marco ? 'Salir de pantalla completa' : 'Pantalla completa';
+    pantalla.title = document.fullscreenElement === marco ? interfaz('Salir de pantalla completa') : interfaz('Pantalla completa');
     pantalla.setAttribute('aria-label', pantalla.title);
   });
   video.addEventListener('error', () => {
     controles.hidden = true;
-    estado.textContent = 'No se pudo cargar el video.';
+    estado.textContent = interfaz('No se pudo cargar el video.');
     estado.hidden = false;
   });
   controles.append(play, progreso, tiempo, audio, pantalla);

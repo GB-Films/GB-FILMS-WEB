@@ -1,4 +1,6 @@
 ---
+import { textos } from '~/data/textos';
+const { t, home } = textos(Astro.url);
 import Base from '~/layouts/Base.astro';
 import Nav from '~/components/Nav.astro';
 import Footer from '~/components/Footer.astro';
@@ -27,7 +29,7 @@ for (const marca of marcas) {
     trabajos.push({
       url: pieza.url,
       video: vista?.video,
-      titulo: pieza.titulo || `Pieza ${String(index + 1).padStart(2, '0')}`,
+      titulo: pieza.titulo || `${t('Pieza')} ${String(index + 1).padStart(2, '0')}`,
       marcas: [marca.nombre],
       miniatura: vista?.poster || `${base}${marca.logo ?? 'reel/gb-films-fondo-v06.webp'}`,
     });
@@ -38,54 +40,54 @@ const ultimoTrabajo = trabajos.find((trabajo) => trabajo.url === ultimoTrabajoUr
 if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video propio para destacarse.');
 ---
 
-<Base title="Portfolio de trabajos — Gran Berta Films" description="Explorá los trabajos audiovisuales de Gran Berta Films para marcas y plataformas. Videos, campañas y piezas digitales en un solo lugar.">
+<Base title={t('Portfolio de trabajos') + ' — Gran Berta Films'} description={t('Explorá los trabajos audiovisuales de Gran Berta Films para marcas y plataformas. Videos, campañas y piezas digitales en un solo lugar.')}>
   <Nav homeLinks />
   <main id="main" class="portfolio">
     <div class="wrap portfolio-in">
       <div class="intro">
-        <a class="volver" href={base}>← Volver al inicio</a>
-        <p class="kicker">GB Films / Portfolio</p>
-        <h1>Trabajos <span>que hablan.</span></h1>
-        <p class="intro-copy">Ideas que salieron al mundo. Explorá las piezas que hicimos junto a marcas y plataformas.</p>
+        <a class="volver" href={home}>← {t('Volver al inicio')}</a>
+        <p class="kicker">GB Films / {t('Portfolio')}</p>
+        <h1>{t('Trabajos')} <span>{t('que hablan.')}</span></h1>
+        <p class="intro-copy">{t('Ideas que salieron al mundo. Explorá las piezas que hicimos junto a marcas y plataformas.')}</p>
       </div>
 
-      <button type="button" class="destacado" data-play data-video={ultimoTrabajo.video} data-poster={ultimoTrabajo.miniatura} aria-label={`Ver ${ultimoTrabajo.titulo} de ${ultimoTrabajo.marcas.join(' y ')}`}>
+      <button type="button" class="destacado" data-play data-video={ultimoTrabajo.video} data-poster={ultimoTrabajo.miniatura} aria-label={[t('Ver'), ultimoTrabajo.titulo, ...ultimoTrabajo.marcas].join(' · ')}>
         <span class="destacado-media" aria-hidden="true">
           <img class="destacado-poster" src={ultimoTrabajo.miniatura} alt="" loading="eager" />
         </span>
         <span class="destacado-play" aria-hidden="true">▶</span>
         <span class="destacado-copy">
-          <span class="destacado-label">Último trabajo</span>
+          <span class="destacado-label">{t('Último trabajo')}</span>
           <strong>{ultimoTrabajo.marcas.join(' × ')}.</strong>
         </span>
       </button>
 
       <div class="listado-head">
         <div>
-          <p class="kicker">Una selección de nuestro trabajo</p>
-          <h2>Las piezas.</h2>
+          <p class="kicker">{t('Una selección de nuestro trabajo')}</p>
+          <h2>{t('Las piezas.')}</h2>
         </div>
-        <p class="cantidad"><span data-count>{trabajos.length}</span> piezas</p>
+        <p class="cantidad"><span data-count>{trabajos.length}</span> <span data-unit>{t('piezas')}</span></p>
       </div>
 
-      <div class="filtros" aria-label="Filtrar trabajos por marca">
-        <button type="button" class="filtro activo" data-filter="todos" aria-pressed="true">Todos</button>
+      <div class="filtros" aria-label={t('Filtrar trabajos por marca')}>
+        <button type="button" class="filtro activo" data-filter="todos" aria-pressed="true">{t('Todos')}</button>
         {marcasConTrabajos.map((nombre) => <button type="button" class="filtro" data-filter={nombre} aria-pressed="false">{nombre}</button>)}
       </div>
 
       <div class="grilla" data-grid>
         {trabajos.map((trabajo) => <article class="trabajo" data-brands={trabajo.marcas.join('|').toLowerCase()}>
-          <button type="button" class="trabajo-link" data-play data-video={trabajo.video} data-poster={trabajo.miniatura} aria-label={`Ver ${trabajo.titulo} de ${trabajo.marcas.join(' y ')}`}>
+          <button type="button" class="trabajo-link" data-play data-video={trabajo.video} data-poster={trabajo.miniatura} aria-label={[t('Ver'), trabajo.titulo, ...trabajo.marcas].join(' · ')}>
             <span class="imagen">
-              <img src={trabajo.miniatura} alt={`Miniatura de ${trabajo.titulo} de ${trabajo.marcas.join(' y ')}`} loading="lazy" decoding="async" />
+              <img src={trabajo.miniatura} alt={[t('Miniatura'), trabajo.titulo, ...trabajo.marcas].join(' · ')} loading="lazy" decoding="async" />
               {trabajo.video
                 ? <span class="ver" aria-hidden="true">▶</span>
-                : <span class="imagen-fija" aria-hidden="true">Solo imagen</span>}
+                : <span class="imagen-fija" aria-hidden="true">{t('Solo imagen')}</span>}
             </span>
             <span class="datos">
               <span class="marca">{trabajo.marcas.join(' × ')}</span>
-              <strong>{trabajo.titulo}</strong>
-              <span class="tipo">{trabajo.video ? 'Video' : 'Solo imagen'}</span>
+              <strong translate="no">{trabajo.titulo}</strong>
+              <span class="tipo">{trabajo.video ? t('Video') : t('Solo imagen')}</span>
             </span>
           </button>
         </article>)}
@@ -94,10 +96,10 @@ if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video
   </main>
   <Footer homeLinks />
 
-  <dialog class="visor" aria-label="Reproductor de trabajo" data-dialog>
+  <dialog class="visor" aria-label={t('Reproductor de trabajo')} data-dialog>
     <div class="visor-head">
-      <span>GB Films / Portfolio</span>
-      <button type="button" data-close aria-label="Cerrar video">✕</button>
+      <span>GB Films / {t('Portfolio')}</span>
+      <button type="button" data-close aria-label={t('Cerrar video')}>✕</button>
     </div>
     <div class="visor-video" data-player></div>
   </dialog>
@@ -154,9 +156,14 @@ if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video
   .visor-video { position: relative; }
   @media (max-width: 800px) { .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .portfolio { padding-top: calc(var(--nav-h) + 24px); } .volver { margin-bottom: 24px; } .intro { margin-bottom: 24px; } h1 { font-size: clamp(2.7rem, 10vw, 3.5rem); } .intro-copy { font-size: .88rem; } .destacado-copy { bottom: 14px; left: 16px; gap: 3px; } .destacado-copy strong { font-size: clamp(1.25rem, 5.6vw, 1.7rem); } .destacado-label { font-size: .57rem; } .listado-head { padding-top: 64px; } .grilla { grid-template-columns: 1fr; gap: 18px; } .ver { opacity: 1; width: 46px; } }
+  @media (max-width: 460px) {
+    .listado-head { flex-direction: column; align-items: start; gap: 8px; }
+    .listado-head h2 { font-size: clamp(2rem, 10vw, 2.65rem); }
+  }
 </style>
 
 <script>
+  import { interfaz } from '~/data/interfaz';
   import { montarReproductorPieza } from '~/scripts/reproductorPieza';
 
   const filtros = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
@@ -175,6 +182,8 @@ if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video
       item.setAttribute('aria-pressed', String(item === boton));
     });
     if (contador) contador.textContent = String(visibles);
+    const unidad = document.querySelector('[data-unit]');
+    if (unidad) unidad.textContent = interfaz(visibles === 1 ? 'pieza' : 'piezas');
   }));
 
   const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]');
@@ -191,7 +200,7 @@ if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video
     link.addEventListener('click', (event) => {
       if (!dialog || !player) return;
       event.preventDefault();
-      const titulo = link.getAttribute('aria-label') || 'Trabajo de GB Films';
+      const titulo = link.getAttribute('aria-label') || interfaz('Trabajo de GB Films');
       dialog.showModal();
       if (link.dataset.video) {
         montarReproductorPieza(player, link.dataset.video, link.dataset.poster || '', titulo);
@@ -202,7 +211,7 @@ if (!ultimoTrabajo?.video) throw new Error('El último trabajo necesita un video
       imagen.alt = titulo;
       const nota = document.createElement('span');
       nota.className = 'imagen-fija';
-      nota.textContent = 'Solo imagen';
+      nota.textContent = interfaz('Solo imagen');
       player.replaceChildren(imagen, nota);
     });
   });
