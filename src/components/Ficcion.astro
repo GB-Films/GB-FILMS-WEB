@@ -16,23 +16,32 @@ const filtros = [
   <div data-focus>
     <div class="wrap">
       <h2 class="sec-title reveal">{t('Nuestras')} <span class="y">{t('historias.')}</span></h2>
-      <div class="filtros" role="group" aria-label={t('Filtrar historias')} hidden>
-        {filtros.map(([id, label]) => <button type="button" value={id} aria-pressed={id === 'todas' ? 'true' : 'false'}>{label}</button>)}
+      <div class="controles">
+        <div class="filtros" role="group" aria-label={t('Filtrar historias')} hidden>
+          {filtros.map(([id, label]) => <button type="button" value={id} aria-pressed={id === 'todas' ? 'true' : 'false'}>{label}</button>)}
+        </div>
+        <div class="flechas" hidden>
+          <button type="button" aria-label={t('Proyecto anterior')} aria-controls="historias">←</button>
+          <button type="button" aria-label={t('Proyecto siguiente')} aria-controls="historias">→</button>
+        </div>
       </div>
     </div>
 
     <div class="marquee carrusel reveal" data-franja-ficcion>
-      <ul class="pista" aria-label={t('Proyectos de ficción')}>
+      <ul id="historias" class="pista" aria-label={t('Proyectos de ficción')}>
         {
           copias.map((clon) =>
             ips.map((ip) => (
               <li class="ip-item"
                 data-grupos={ip.tipo === 'Serie' ? 'series' : ip.direccion === 'Anita Serrano' ? 'short-films anito' : 'short-films'}
                 aria-hidden={clon ? 'true' : undefined}>
-                <a class="ip" href={`${home}ficcion/${ip.id}/`} tabindex={clon ? -1 : undefined}>
+                <a class:list={['ip', { ancho: ip.poster && ip.poster.width / ip.poster.height > 0.6 }]} href={`${home}ficcion/${ip.id}/`} tabindex={clon ? -1 : undefined}>
+                  {ip.poster && ip.poster.width / ip.poster.height > 0.6 && (
+                    <Image class="fondo" src={ip.poster} alt="" width={64} loading="lazy" />
+                  )}
                   {ip.poster && (
                     <Image
-                      class:list={['poster', { 'poster-contain': ip.posterContain }]}
+                      class="poster"
                       src={ip.poster}
                       alt=""
                       width={660}
@@ -52,7 +61,6 @@ const filtros = [
         }
       </ul>
     </div>
-    <ul class="seleccion" hidden aria-label={t('Proyectos de ficción')}></ul>
   </div>
 </section>
 
@@ -64,43 +72,42 @@ const filtros = [
     font-size: clamp(2rem, 5vw, 3.6rem);
     margin-bottom: 22px;
   }
-  .filtros:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filtros:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; }
   .filtros button {
     border: 1px solid #444; color: var(--silver); background: var(--surface);
     font: inherit; font-size: .82rem; padding: 8px 18px; cursor: pointer;
   }
   .filtros button:hover { color: var(--light); border-color: var(--accent); }
   .filtros button[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
-  .seleccion:not([hidden]) {
-    list-style: none; display: flex; justify-content: center; gap: 16px;
-    flex-wrap: wrap; margin: auto; padding: 12px var(--gutter); max-width: 1416px;
+  .controles { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .flechas:not([hidden]) { display: flex; gap: 6px; margin-left: auto; }
+  .flechas button {
+    width: 40px; height: 40px; border: 1px solid #444; background: transparent;
+    color: var(--light); font-size: 1.3rem; cursor: pointer;
   }
-  .seleccion .ip-item { flex-basis: calc((100% - 48px) / 4); min-width: 0; }
-  .seleccion:has(> :nth-child(6)) { max-width: 1070px; }
-  .seleccion:has(> :nth-child(6)) .ip-item { flex-basis: calc((100% - 32px) / 3); }
+  .flechas button:hover { color: var(--accent); border-color: var(--accent); }
   .estado {
     position: absolute; top: 5%; left: 6%; z-index: 2; font-size: clamp(.54rem, 1.2vw, .72rem);
     text-transform: uppercase; font-weight: 700; padding: 5px 9px; background: var(--accent); color: #000;
   }
   .carrusel:not(.auto) [aria-hidden="true"] { display: none; }
-  @media(max-width:850px) {
-    .seleccion:not([hidden]) { gap:12px; max-width: 720px; }
-    .seleccion .ip-item, .seleccion:has(> :nth-child(6)) .ip-item { flex-basis: calc(50% - 6px); }
-    .seleccion .ip { padding: 9px; }
-    .seleccion .ip-titulo { font-size: clamp(1rem,4vw,1.45rem); }
-    .seleccion .tipo { font-size: clamp(.54rem,1.8vw,.7rem); letter-spacing:.08em; }
-  }
-  @media(max-width:540px) {
-    .filtros:not([hidden]) { display:grid; grid-template-columns: 1fr 1fr; }
+  @media(max-width:660px) {
+    .filtros:not([hidden]) { flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
     .filtros button { padding: 9px 3px; font-size: .76rem; }
+  }
+  @media(max-width:410px) {
+    .controles { gap: 8px; }
+    .flechas:not([hidden]) { flex-direction: column; }
   }
 
   .carrusel {
+    --ancho: clamp(220px, min(max(255px, 26vw), (100svh - 264px) * .5625), 330px);
+    --espacio: 16px;
+    max-width: calc(var(--cantidad) * (var(--ancho) + var(--espacio)) - var(--espacio));
+    margin-inline: auto;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
   }
 
   .carrusel::-webkit-scrollbar { display: none; }
@@ -112,13 +119,13 @@ const filtros = [
   .pista {
     list-style: none;
     display: flex;
-    gap: 16px;
+    gap: var(--espacio);
     width: max-content;
     will-change: transform;
     padding-block: 12px;
   }
 
-  .ip-item { flex: 0 0 clamp(255px, 26vw, 330px); }
+  .ip-item { width: var(--ancho); flex: none; }
 
   .ip {
     width: 100%;
@@ -152,8 +159,24 @@ const filtros = [
     transition: transform 0.4s ease;
   }
 
-  .poster-contain { object-fit: contain; }
-  .ip:hover .poster { transform: scale(1.05); }
+  .ip:not(.ancho):hover .poster { transform: scale(1.05); }
+
+  /* El afiche ancho conserva las letras laterales. La zona del título
+     prolonga el fondo desde el borde inferior sin estirar la ilustración. */
+  .ancho .poster {
+    object-fit: contain;
+    object-position: top;
+    mask-image: linear-gradient(black 69%, transparent 83%);
+  }
+  .fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(16px) brightness(.58);
+    transform: scale(1.12);
+  }
 
   .ip:has(.poster)::after {
     content: '';
@@ -162,6 +185,8 @@ const filtros = [
     z-index: 1;
     background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 12%, rgba(0, 0, 0, 0.25) 55%, transparent);
   }
+
+  .ip.ancho::after { background: linear-gradient(transparent 55%, rgba(0,0,0,.58) 81%, #030303); }
 
   .ip-titulo,
   .tipo { position: relative; z-index: 2; }
@@ -188,20 +213,41 @@ const filtros = [
   const carrusel = document.querySelector<HTMLElement>('[data-franja-ficcion]');
   const pista = carrusel?.querySelector<HTMLElement>('.pista');
   const filtros = document.querySelector<HTMLElement>('#ficcion .filtros');
-  const seleccion = document.querySelector<HTMLElement>('#ficcion .seleccion');
-  if (carrusel && pista && filtros && seleccion) {
+  const flechas = document.querySelector<HTMLElement>('#ficcion .flechas');
+  if (carrusel && pista && filtros && flechas) {
     const botones = [...filtros.querySelectorAll('button')];
-    const originales = [...pista.querySelectorAll<HTMLElement>('.ip-item:not([aria-hidden])')];
+    const tarjetas = [...pista.querySelectorAll<HTMLElement>('.ip-item')];
+    const tienePuntero = window.matchMedia('(hover: hover)');
+    const franja = montarFranja(carrusel, pista, {
+      frenada: () => (tienePuntero.matches && (carrusel.matches(':hover') || flechas.matches(':hover')))
+        || (pista.contains(document.activeElement) && !!document.activeElement?.matches(':focus-visible')),
+      arrastrarMouse: true,
+    });
     filtros.hidden = false;
     const filtrar = (grupo: string) => {
-      const todas = grupo === 'todas';
       botones.forEach(b => b.setAttribute('aria-pressed', String(b.value === grupo)));
-      seleccion.replaceChildren(...originales
-        .filter(item => item.dataset.grupos?.split(' ').includes(grupo))
-        .map(item => item.cloneNode(true)));
-      seleccion.hidden = todas;
-      carrusel.hidden = !todas;
+      let cantidad = 0;
+      for (const item of tarjetas) {
+        item.hidden = grupo !== 'todas' && !item.dataset.grupos?.split(' ').includes(grupo);
+        if (!item.hidden && !item.hasAttribute('aria-hidden')) cantidad++;
+      }
+      carrusel.style.setProperty('--cantidad', String(cantidad));
+      flechas.hidden = cantidad < 2;
+      // Restaurar el orden editorial tras navegar con movimiento reducido.
+      pista.append(...tarjetas);
+      franja?.reiniciar();
     };
+    flechas.querySelectorAll('button').forEach((boton, i) => {
+      boton.addEventListener('click', () => {
+        const sentido = i === 0 ? -1 : 1;
+        if (!carrusel.classList.contains('auto') && carrusel.scrollWidth <= carrusel.clientWidth) {
+          // Si entran todos y el visitante prefiere menos movimiento, rotar sin animar.
+          const visibles = pista.querySelectorAll<HTMLElement>('.ip-item:not([hidden]):not([aria-hidden])');
+          if (sentido === 1) pista.append(visibles[0]);
+          else pista.prepend(visibles[visibles.length - 1]);
+        } else franja?.desplazar(sentido);
+      });
+    });
     botones.forEach(b => b.addEventListener('click', () => {
       filtrar(b.value);
       const url = new URL(location.href);
@@ -210,12 +256,7 @@ const filtros = [
       url.hash = 'ficcion';
       history.replaceState(history.state, '', url);
     }));
-    const tienePuntero = window.matchMedia('(hover: hover)');
-    montarFranja(carrusel, pista, {
-      frenada: () => carrusel.hidden || (tienePuntero.matches && Boolean(carrusel.querySelector('.ip:hover'))),
-      arrastrarMouse: true,
-    });
     const inicial = new URLSearchParams(location.search).get('historias');
-    if (inicial && botones.some(b => b.value === inicial)) filtrar(inicial);
+    filtrar(botones.find(b => b.value === inicial)?.value ?? 'todas');
   }
 </script>

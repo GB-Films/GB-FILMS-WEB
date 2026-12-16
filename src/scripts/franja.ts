@@ -43,10 +43,15 @@ export function montarFranja(
   let arrastrando = false;
 
   const medirCopia = () => {
-    anchoCopia = pista.scrollWidth / 2;
+    // La distancia entre ambas copias incluye el espacio tras la última tarjeta.
+    const primera = pista.querySelector<HTMLElement>(':scope > :not([hidden])');
+    const repetida = pista.querySelector<HTMLElement>(':scope > [aria-hidden="true"]:not([hidden])');
+    anchoCopia = primera && repetida
+      ? repetida.getBoundingClientRect().left - primera.getBoundingClientRect().left
+      : pista.scrollWidth / 2;
   };
   medirCopia();
-  // Al volver de una selección filtrada la pista vuelve a tener ancho.
+  // El ancho de cada copia puede cambiar al filtrar o redimensionar.
   new ResizeObserver(medirCopia).observe(pista);
 
   const aplicar = () => {
@@ -55,9 +60,9 @@ export function montarFranja(
     pista.style.transform = `translateX(${-pos}px)`;
   };
 
+  let pendiente = 0;
   const velObjetivo = () => {
     if (arrastrando) return 0;
-    if (frenada?.()) return 0;
     return velMouse ?? reposo;
   };
 
@@ -65,9 +70,13 @@ export function montarFranja(
     const dt = marca ? Math.min((t - marca) / 1000, 0.05) : 0;
     marca = t;
 
-    // suaviza el cambio de velocidad para que no salte al mover el mouse
     // Una tarjeta interactiva bajo el puntero debe quedar quieta al hacer clic.
-    if (frenada?.()) vel = 0;
+    if (pendiente !== 0) {
+      const paso = Math.abs(pendiente) < 0.5 ? pendiente : pendiente * Math.min(1, dt * 16);
+      pos += paso;
+      pendiente -= paso;
+      vel = 0;
+    } else if (frenada?.()) vel = 0;
     else vel += (velObjetivo() - vel) * Math.min(1, dt * 9);
     pos += vel * dt;
     aplicar();
@@ -104,6 +113,7 @@ export function montarFranja(
     (ev) => {
       if (punteroActivo !== null) return;
       if (ev.pointerType === 'mouse' && (!arrastrarMouse || ev.button !== 0)) return;
+      pendiente = 0;
       punteroActivo = ev.pointerId;
       arrastrando = true;
       vel = 0;
@@ -158,4 +168,40 @@ export function montarFranja(
       movio = false;
     }, true);
   }
+  if (automatico && arrastrarMouse) {
+    pista.addEventListener('focusin', ev => {
+      if (!(ev.target instanceof HTMLElement) || !ev.target.matches(':focus-visible')) return;
+      const tarjeta = ev.target.closest('li');
+      if (!tarjeta || !pista.contains(tarjeta)) return;
+      pendiente = 0;
+      pos = tarjeta.getBoundingClientRect().left - pista.getBoundingClientRect().left;
+      contenedor.scrollLeft = 0;
+      aplicar();
+    });
+  }
+
+  return {
+    reiniciar() {
+      pos = pendiente = 0;
+      movio = false;
+      velMouse = null;
+      contenedor.scrollLeft = 0;
+      medirCopia();
+      if (automatico) aplicar();
+    },
+    desplazar(sentido: number) {
+      const tarjeta = pista.querySelector<HTMLElement>(':scope > :not([hidden])');
+      if (!tarjeta) return;
+      const avance = sentido * (tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap));
+      if (automatico) {
+        const distancia = Math.abs(avance);
+        pendiente = Math.round((pos + pendiente) / distancia) * distancia + avance - pos;
+      }
+      else {
+        const limite = contenedor.scrollWidth - contenedor.clientWidth;
+        const x = contenedor.scrollLeft;
+        contenedor.scrollLeft = sentido > 0 && x >= limite - 1 ? 0 : sentido < 0 && x <= 1 ? limite : x + avance;
+      }
+    },
+  };
 }

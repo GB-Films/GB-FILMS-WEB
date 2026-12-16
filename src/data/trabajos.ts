@@ -185,8 +185,6 @@ export type Ip = {
   elenco?: string[];
   /** póster: se importa desde src/assets para que Astro lo optimice */
   poster?: ImageMetadata;
-  /** Preserva las letras impresas en los pósters de proporción 2:3. */
-  posterContain?: boolean;
   /** destino externo confirmado (por ejemplo, la serie en Shorta) */
   link?: { label: string; url: string };
 };
@@ -246,29 +244,29 @@ export const ips: Ip[] = [
     elenco: ['Balthazar Murillo', 'Byron Barbieri', 'Nicolas Borroni'],
     link: { label: 'Ver en Shorta', url: 'https://www.shorta.com/series/ruma' },
   },
-  { id: 'rendering', titulo: 'Rendering', tipo: 'Short Film', poster: rendering, posterContain: true },
+  { id: 'rendering', titulo: 'Rendering', tipo: 'Short Film', poster: rendering },
   {
-    id: 'el-condenado', titulo: 'El Condenado', tipo: 'Short Film', poster: elCondenado, posterContain: true,
+    id: 'el-condenado', titulo: 'El Condenado', tipo: 'Short Film', poster: elCondenado,
     gancho: 'Hay cosas de las que no se puede escapar.',
     sinopsis: 'Un hombre llega al campo para deshacerse de aquello que lo atormenta. La tarea se convierte en una pesadilla en la que la soledad, la culpa y el miedo desdibujan la frontera entre lo real y lo imaginado.',
     anio: '2025', duracion: '17 min', direccion: 'Santiago Rey',
   },
   {
-    id: 'cucaracha', titulo: 'Cucaracha', tipo: 'Short Film', poster: cucaracha, posterContain: true,
+    id: 'cucaracha', titulo: 'Cucaracha', tipo: 'Short Film', poster: cucaracha,
     gancho: 'Todo empieza con una cucaracha en una tostada.',
     sinopsis: 'Encerrado en su departamento, un hombre encuentra una cucaracha en su tostada. La repulsión inicial se convierte en una espiral de paranoia y desesperación mientras los insectos invaden su hogar y la realidad empieza a desmoronarse. Hasta su propio cuerpo deja de parecerle un refugio.',
     generos: ['Horror', 'Suspenso'], direccion: 'Anita Serrano', guion: 'Anita Serrano',
     link: { label: 'Conocé Cucaracha', url: 'https://www.anitaserrano.com/cucaracha' },
   },
   {
-    id: 'el-diente-negro', titulo: 'El Diente Negro', tipo: 'Short Film', poster: elDienteNegro, posterContain: true,
+    id: 'el-diente-negro', titulo: 'El Diente Negro', tipo: 'Short Film', poster: elDienteNegro,
     gancho: 'Un huésped maligno entre la memoria y la culpa.',
     sinopsis: 'En un asilo, un noticiero sobre niños desaparecidos reabre una herida en una mujer. Al mismo tiempo, Daniel enfrenta un interrogatorio mientras lo acorralan voces infantiles y recuerdos fragmentados. La aparición de un diente negro une las dos historias en un rompecabezas donde se confunden la verdad, la memoria y la culpa.',
     generos: ['Horror'], direccion: 'Anita Serrano', guion: 'Anita Serrano',
     link: { label: 'Conocé El Diente Negro', url: 'https://www.anitaserrano.com/dientenegro' },
   },
   {
-    id: 'el-sonido-del-viento', titulo: 'El Sonido del Viento', tipo: 'Short Film', poster: elSonidoDelViento, posterContain: true,
+    id: 'el-sonido-del-viento', titulo: 'El Sonido del Viento', tipo: 'Short Film', poster: elSonidoDelViento,
     gancho: 'Una casa, un altillo y los recuerdos que esperan arriba.',
     sinopsis: 'Román vive solo en una antigua casa a las afueras de Buenos Aires. Después de postergarlo durante mucho tiempo, decide subir al altillo: un espacio polvoriento que guarda los recuerdos a los que todavía no se había animado a enfrentarse.',
     anio: '2024', duracion: '13 min', direccion: 'Santiago Rey', guion: 'Santiago Rey',
