@@ -139,7 +139,6 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
     <dialog class="cine" aria-label="Ver Noku">
       <form method="dialog"><strong>Noku</strong><button autofocus aria-label="Cerrar reproductor">Cerrar ×</button></form>
       <iframe title="Noku, cortometraje completo" data-src={'https://www.youtube.com/embed/' + videoId + '?autoplay=1'} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <p>Si YouTube te pide acceso, <a href={youtube} target="_blank" rel="noopener">abrí el corto con tu cuenta invitada ↗</a></p>
     </dialog>
   </main>
   <Footer homeLinks />
@@ -234,8 +233,6 @@ const fotos = ['nave', 'guiku', 'reloj', 'noticias'];
   details p {margin-bottom:24px}
   dialog {margin:auto;width:min(95vw,1280px);color:white;background:#101010;border:1px solid #433929;padding:0 14px 12px}
   dialog::backdrop {background:rgb(0 0 0/.92)}
-  dialog p {font-size:.85rem;margin-top:14px}
-  dialog a {text-decoration:underline;color:var(--oro)}
   dialog img {max-height:74dvh;object-fit:contain;margin:auto}
   button {color:var(--oro);font:inherit;border:0;background:none;cursor:pointer;padding:12px 0;white-space:nowrap}
   :global(body:has(dialog[open])) {overflow:hidden}
