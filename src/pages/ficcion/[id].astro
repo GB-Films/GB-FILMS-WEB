@@ -8,7 +8,7 @@ import { ips, type Ip } from '~/data/trabajos';
 interface Props { ip: Ip; index: number }
 
 export function getStaticPaths() {
-  return ips.map((ip, index) => ({ params: { id: ip.id }, props: { ip, index } }));
+  return ips.map((ip, index) => ({ params: { id: ip.id }, props: { ip, index } })).filter(({ params }) => params.id !== "noku");
 }
 
 const { ip, index } = Astro.props;

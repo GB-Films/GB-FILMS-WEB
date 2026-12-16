@@ -267,8 +267,8 @@ export const ips: Ip[] = [
   {
     id: 'noku', titulo: 'Noku', tipo: 'Short Film', poster: noku,
     sinopsis: 'En el lejano planeta Noku, una tranquila familia alienígena vive su rutina mientras extraños acontecimientos comienzan a alterar su mundo.',
-    duracion: '10 min 13 s', direccion: 'Guido Boetsch',
-    link: { label: 'Ver Noku en Higgsfield', url: 'https://higgsfield.ai/@bani/projects/noku' },
+    anio: '2026', duracion: '10 min', direccion: 'Guido Boetsch', guion: 'Guido Boetsch',
+    link: { label: 'Ver el corto', url: 'https://youtu.be/RBZUVB4hRS4' },
   },
 ];
 
