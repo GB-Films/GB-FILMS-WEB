@@ -60,7 +60,6 @@ export function montarFranja(
     pista.style.transform = `translateX(${-pos}px)`;
   };
 
-  let pendiente = 0;
   const velObjetivo = () => {
     if (arrastrando) return 0;
     return velMouse ?? reposo;
@@ -71,12 +70,7 @@ export function montarFranja(
     marca = t;
 
     // Una tarjeta interactiva bajo el puntero debe quedar quieta al hacer clic.
-    if (pendiente !== 0) {
-      const paso = Math.abs(pendiente) < 0.5 ? pendiente : pendiente * Math.min(1, dt * 16);
-      pos += paso;
-      pendiente -= paso;
-      vel = 0;
-    } else if (frenada?.()) vel = 0;
+    if (frenada?.()) vel = 0;
     else vel += (velObjetivo() - vel) * Math.min(1, dt * 9);
     pos += vel * dt;
     aplicar();
@@ -113,7 +107,6 @@ export function montarFranja(
     (ev) => {
       if (punteroActivo !== null) return;
       if (ev.pointerType === 'mouse' && (!arrastrarMouse || ev.button !== 0)) return;
-      pendiente = 0;
       punteroActivo = ev.pointerId;
       arrastrando = true;
       vel = 0;
@@ -173,7 +166,6 @@ export function montarFranja(
       if (!(ev.target instanceof HTMLElement) || !ev.target.matches(':focus-visible')) return;
       const tarjeta = ev.target.closest('li');
       if (!tarjeta || !pista.contains(tarjeta)) return;
-      pendiente = 0;
       pos = tarjeta.getBoundingClientRect().left - pista.getBoundingClientRect().left;
       contenedor.scrollLeft = 0;
       aplicar();
@@ -182,26 +174,12 @@ export function montarFranja(
 
   return {
     reiniciar() {
-      pos = pendiente = 0;
+      pos = 0;
       movio = false;
       velMouse = null;
       contenedor.scrollLeft = 0;
       medirCopia();
       if (automatico) aplicar();
-    },
-    desplazar(sentido: number) {
-      const tarjeta = pista.querySelector<HTMLElement>(':scope > :not([hidden])');
-      if (!tarjeta) return;
-      const avance = sentido * (tarjeta.getBoundingClientRect().width + parseFloat(getComputedStyle(pista).columnGap));
-      if (automatico) {
-        const distancia = Math.abs(avance);
-        pendiente = Math.round((pos + pendiente) / distancia) * distancia + avance - pos;
-      }
-      else {
-        const limite = contenedor.scrollWidth - contenedor.clientWidth;
-        const x = contenedor.scrollLeft;
-        contenedor.scrollLeft = sentido > 0 && x >= limite - 1 ? 0 : sentido < 0 && x <= 1 ? limite : x + avance;
-      }
     },
   };
 }

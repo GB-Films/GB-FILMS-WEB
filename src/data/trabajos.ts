@@ -1,4 +1,4 @@
-import agente from '../assets/ficcion/super-agente-700.svg';
+import agente from '../assets/ficcion/super-agente-700.webp';
 import archivoX from '../assets/ficcion/archivo-x.jpg';
 import jubilada from '../assets/ficcion/jubilada-y-peligrosa.jpg';
 import ruma from '../assets/ficcion/ruma.jpg';

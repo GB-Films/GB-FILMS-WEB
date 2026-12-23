@@ -16,14 +16,8 @@ const filtros = [
   <div data-focus>
     <div class="wrap">
       <h2 class="sec-title reveal">{t('Nuestras')} <span class="y">{t('historias.')}</span></h2>
-      <div class="controles">
-        <div class="filtros" role="group" aria-label={t('Filtrar historias')} hidden>
-          {filtros.map(([id, label]) => <button type="button" value={id} aria-pressed={id === 'todas' ? 'true' : 'false'}>{label}</button>)}
-        </div>
-        <div class="flechas" hidden>
-          <button type="button" aria-label={t('Proyecto anterior')} aria-controls="historias">←</button>
-          <button type="button" aria-label={t('Proyecto siguiente')} aria-controls="historias">→</button>
-        </div>
+      <div class="filtros" role="group" aria-label={t('Filtrar historias')} hidden>
+        {filtros.map(([id, label]) => <button type="button" value={id} aria-pressed={id === 'todas' ? 'true' : 'false'}>{label}</button>)}
       </div>
     </div>
 
@@ -72,32 +66,21 @@ const filtros = [
     font-size: clamp(2rem, 5vw, 3.6rem);
     margin-bottom: 22px;
   }
-  .filtros:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filtros:not([hidden]) { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .filtros button {
     border: 1px solid #444; color: var(--silver); background: var(--surface);
     font: inherit; font-size: .82rem; padding: 8px 18px; cursor: pointer;
   }
   .filtros button:hover { color: var(--light); border-color: var(--accent); }
   .filtros button[aria-pressed="true"] { background: var(--accent); color: #000; border-color: var(--accent); }
-  .controles { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .flechas:not([hidden]) { display: flex; gap: 6px; margin-left: auto; }
-  .flechas button {
-    width: 40px; height: 40px; border: 1px solid #444; background: transparent;
-    color: var(--light); font-size: 1.3rem; cursor: pointer;
-  }
-  .flechas button:hover { color: var(--accent); border-color: var(--accent); }
   .estado {
     position: absolute; top: 5%; left: 6%; z-index: 2; font-size: clamp(.54rem, 1.2vw, .72rem);
     text-transform: uppercase; font-weight: 700; padding: 5px 9px; background: var(--accent); color: #000;
   }
   .carrusel:not(.auto) [aria-hidden="true"] { display: none; }
   @media(max-width:660px) {
-    .filtros:not([hidden]) { flex:1; display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
+    .filtros:not([hidden]) { display:grid; grid-template-columns: 1fr 1fr; gap:6px; }
     .filtros button { padding: 9px 3px; font-size: .76rem; }
-  }
-  @media(max-width:410px) {
-    .controles { gap: 8px; }
-    .flechas:not([hidden]) { flex-direction: column; }
   }
 
   .carrusel {
@@ -188,6 +171,10 @@ const filtros = [
 
   .ip.ancho::after { background: linear-gradient(transparent 55%, rgba(0,0,0,.58) 81%, #030303); }
 
+  .ip[href$="/super-agente-700/"]::after {
+    background: linear-gradient(transparent 70%, rgba(0,0,0,.9) 90%);
+  }
+
   .ip-titulo,
   .tipo { position: relative; z-index: 2; }
 
@@ -213,13 +200,12 @@ const filtros = [
   const carrusel = document.querySelector<HTMLElement>('[data-franja-ficcion]');
   const pista = carrusel?.querySelector<HTMLElement>('.pista');
   const filtros = document.querySelector<HTMLElement>('#ficcion .filtros');
-  const flechas = document.querySelector<HTMLElement>('#ficcion .flechas');
-  if (carrusel && pista && filtros && flechas) {
+  if (carrusel && pista && filtros) {
     const botones = [...filtros.querySelectorAll('button')];
     const tarjetas = [...pista.querySelectorAll<HTMLElement>('.ip-item')];
     const tienePuntero = window.matchMedia('(hover: hover)');
     const franja = montarFranja(carrusel, pista, {
-      frenada: () => (tienePuntero.matches && (carrusel.matches(':hover') || flechas.matches(':hover')))
+      frenada: () => (tienePuntero.matches && carrusel.matches(':hover'))
         || (pista.contains(document.activeElement) && !!document.activeElement?.matches(':focus-visible')),
       arrastrarMouse: true,
     });
@@ -232,22 +218,8 @@ const filtros = [
         if (!item.hidden && !item.hasAttribute('aria-hidden')) cantidad++;
       }
       carrusel.style.setProperty('--cantidad', String(cantidad));
-      flechas.hidden = cantidad < 2;
-      // Restaurar el orden editorial tras navegar con movimiento reducido.
-      pista.append(...tarjetas);
       franja?.reiniciar();
     };
-    flechas.querySelectorAll('button').forEach((boton, i) => {
-      boton.addEventListener('click', () => {
-        const sentido = i === 0 ? -1 : 1;
-        if (!carrusel.classList.contains('auto') && carrusel.scrollWidth <= carrusel.clientWidth) {
-          // Si entran todos y el visitante prefiere menos movimiento, rotar sin animar.
-          const visibles = pista.querySelectorAll<HTMLElement>('.ip-item:not([hidden]):not([aria-hidden])');
-          if (sentido === 1) pista.append(visibles[0]);
-          else pista.prepend(visibles[visibles.length - 1]);
-        } else franja?.desplazar(sentido);
-      });
-    });
     botones.forEach(b => b.addEventListener('click', () => {
       filtrar(b.value);
       const url = new URL(location.href);
