@@ -68,6 +68,15 @@ export const equipo: Miembro[] = [
   },
 ];
 
+export const productores = [
+  { nombre: 'Mariano Mosquera', foto: 'mariano-mosquera.webp' },
+  { nombre: 'Le Chatt', foto: 'le-chatt.webp' },
+  { nombre: 'Joaco Gutiérrez Galván', foto: 'joaco-gutierrez-galvan.webp' },
+  { nombre: 'Valentina D’Emilio', foto: 'valentina-demilio.webp' },
+  { nombre: 'Lucía Villarreal', foto: 'lucia-villarreal.webp' },
+  { nombre: 'Lautaro Matos', foto: 'lautaro-matos.webp' },
+];
+
 /**
  * Manifiesto completo, tal cual figura en el documento de identidad verbal
  * (02_GB_Films_Identidad_Estrategica_y_Verbal). El mockup traía solo la

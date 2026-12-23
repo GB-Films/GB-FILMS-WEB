@@ -40,6 +40,7 @@ export const portada = [
   ["Son ellos,", "It’s them,", "São eles,", "C’est eux,", "Sono loro,"],
   ["somos nosotros,", "it’s us,", "somos nós,", "c’est nous,", "siamo noi,"],
   ["sos vos.", "it’s you.", "é você.", "c’est vous.", "sei tu."],
+  ["Productores", "Producers", "Produtores", "Producteurs", "Produttori"],
   ["Ver más sobre", "More about", "Saiba mais sobre", "En savoir plus sur", "Scopri di più su"],
   ["Directora", "Director", "Diretora", "Réalisatrice", "Regista"],
   ["Crea sin pedir permiso", "Creates without asking permission", "Cria sem pedir licença", "Crée sans demander la permission", "Crea senza chiedere il permesso"],
