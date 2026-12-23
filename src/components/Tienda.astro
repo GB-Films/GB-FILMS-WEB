@@ -13,9 +13,11 @@ const base = import.meta.env.BASE_URL;
     <div class="tienda-box reveal">
       <p class="tienda-intro">{t(tienda.descripcion)}</p>
       <div class="stickers" role="list" aria-label={t('Stickers de GB Films')}>
-        {tienda.stickers.map((sticker) => (
-          <div class="sticker" role="listitem">
-            <img src={`${base}stickers/${sticker.archivo}`} alt={t(sticker.descripcion)} loading="lazy" decoding="async" />
+        {tienda.planchas.map((plancha) => (
+          <div class="plancha" role="listitem">
+            <div class="lamina">
+              <img src={`${base}stickers/${plancha.archivo}`} alt={t(plancha.descripcion)} loading="lazy" decoding="async" />
+            </div>
           </div>
         ))}
       </div>
@@ -47,37 +49,72 @@ const base = import.meta.env.BASE_URL;
 
   .stickers {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: center;
-    gap: clamp(6px, 1.8vw, 22px);
-    margin: 22px 0 32px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4%;
+    max-width: 680px;
+    margin: clamp(32px, 4vw, 48px) auto;
   }
 
-  .sticker {
-    height: clamp(120px, 16vw, 190px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  .plancha {
+    --giro: -3deg;
+    transform: rotate(var(--giro));
+    animation: flotar 5s ease-in-out infinite alternate;
   }
 
-  .sticker img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
-    transform: rotate(var(--rot, 0deg)) translateY(var(--offset, 0px));
-    transition: transform 0.25s ease;
+  .plancha:nth-child(2) {
+    --giro: 3deg;
+    animation-duration: 5.8s;
+    animation-delay: -5s;
   }
 
-  .sticker img:hover {
-    transform: rotate(0deg) translateY(-7px) scale(1.08);
+  @keyframes flotar {
+    from { transform: translateY(1.2%) rotate(var(--giro)); }
+    to { transform: translateY(-1.2%) rotate(calc(var(--giro) * .65)); }
   }
 
-  .sticker:nth-child(5n + 1) { --rot: -9deg; --offset: 8px; }
-  .sticker:nth-child(5n + 2) { --rot: 6deg; --offset: -7px; }
-  .sticker:nth-child(5n + 3) { --rot: -4deg; --offset: 4px; }
-  .sticker:nth-child(5n + 4) { --rot: 8deg; --offset: -5px; }
-  .sticker:nth-child(5n) { --rot: -6deg; --offset: 7px; }
+  .lamina {
+    position: relative;
+    aspect-ratio: 5 / 7;
+    overflow: hidden;
+    border-radius: 4px;
+    box-shadow: 0 12px 22px #000a, 0 0 0 1px #ffffff26;
+    transition: transform .4s ease;
+  }
+
+  /* Encuadrar cada plancha hasta su borde holográfico. */
+  .lamina img {
+    position: absolute;
+    max-width: none;
+    width: 125.5%;
+    height: 113.8%;
+    left: -12.5%;
+    top: -6.5%;
+  }
+
+  .plancha:nth-child(2) img {
+    width: 128.5%;
+    left: -14.2%;
+    top: -5.35%;
+  }
+
+  .lamina::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 28%, #58edff24 42%, #fff5 50%, #ff9bdd24 58%, transparent 72%);
+    transform: translateX(-110%);
+    transition: transform .8s ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plancha:hover, .plancha:active { z-index: 1; }
+    .plancha:hover .lamina, .plancha:active .lamina {
+      transform: rotate(calc(-1 * var(--giro))) scale(1.06);
+    }
+    .plancha:hover .lamina::after, .plancha:active .lamina::after {
+      transform: translateX(110%);
+    }
+  }
 
   .tienda-accion {
     display: flex;
@@ -112,16 +149,13 @@ const base = import.meta.env.BASE_URL;
     text-transform: uppercase;
   }
 
-  @media (max-width: 700px) {
-    .stickers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .sticker { height: clamp(90px, 29vw, 145px); }
-  }
-
-  @media (max-width: 420px) {
-    .sticker { height: 95px; }
+  @media (max-width: 540px) {
+    .tienda-box { padding-inline: 12px; }
+    .stickers { gap: 6%; }
+    .comprar { padding-inline: 16px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sticker img { transition: none; }
+    .plancha { animation: none; }
   }
 </style>

@@ -38,17 +38,9 @@ export const tienda = {
   tituloDestacado: 'stickers',
   descripcion: 'Un pedacito del universo GB Films para llevar a todos lados.',
   comprarUrl: '', // Activar cuando esté disponible el enlace real de compra.
-  stickers: [
-    { archivo: 'felicidad.webp', descripcion: 'Sticker Felicidad' },
-    { archivo: 'sigannaa.webp', descripcion: 'Sticker de personaje de terror' },
-    { archivo: 'gef.webp', descripcion: 'Sticker de taza GEF' },
-    { archivo: 'claqueta.webp', descripcion: 'Sticker de claqueta Hacemos Cultura' },
-    { archivo: 'papa.webp', descripcion: 'Sticker Si querés podés, papá' },
-    { archivo: 'durazno.webp', descripcion: 'Sticker ilustrado con un durazno' },
-    { archivo: 'mio-tuyo.webp', descripcion: 'Sticker Mío Tuyo' },
-    { archivo: 'gorra.webp', descripcion: 'Sticker de gorra GB Films' },
-    { archivo: 'gb-films.webp', descripcion: 'Sticker del logo GB Films' },
-    { archivo: 'agarrate-la-tanga.webp', descripcion: 'Sticker Agarrate la Tanga' },
+  planchas: [
+    { archivo: 'plancha-papa.webp', descripcion: 'Plancha de stickers Si querés, podés, papá' },
+    { archivo: 'plancha-felicidad.webp', descripcion: 'Plancha de stickers Felicidad y Agarrate la Tanga' },
   ],
 };
 
